@@ -104,6 +104,11 @@
   overflow: hidden;
   border: 1px solid var(--color-blue);
   background: var(--color-card);
+  cursor: pointer;
+}
+
+.product-gallery-thumbnail.is-active {
+  box-shadow: 0 0 0 1px var(--color-blue);
 }
 
 .product-gallery-thumbnail img {

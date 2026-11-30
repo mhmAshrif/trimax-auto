@@ -1,3 +1,4 @@
+import allBrandsImage from '../../assets/all-brands-wide.png'
 import { homeFeatures } from '../../data/homeFeatures'
 import Container from '../Container'
 import SectionHeading from '../SectionHeading'
@@ -5,10 +6,12 @@ import type { HomeFeature } from '../../data/homeFeatures'
 
 function FeatureIcon({ icon }: { icon: HomeFeature['icon'] }) {
   const paths = {
-    range: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
-    support: <><circle cx="12" cy="8" r="3.5" /><path d="M4 20c.7-3.5 3.5-5.3 8-5.3s7.3 1.8 8 5.3" /></>,
-    quality: <><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></>,
-    enquiry: <><path d="M4 5.5h16v11H9l-5 3v-14Z" /><path d="M8 10h8M8 13h5" /></>,
+    'shield-check': <><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></>,
+    'package-check': <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 12v9" /><path d="m9 8.5 6-3.4M9 15l2 2 4-4" /></>,
+    handshake: <><path d="m8 12 2.5 2.5a2 2 0 0 0 2.8 0L16 12" /><path d="m3 9 4-4 4 2h3l4-2 4 4-3 3-3-2-3 3-3-3-3 2-4-3Z" /><path d="m4 10-2 2 4 4 2-2M20 10l2 2-4 4-2-2" /></>,
+    truck: <><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8" /><circle cx="7" cy="18" r="2" /><circle cx="18" cy="18" r="2" /></>,
+    'search-check': <><circle cx="10.5" cy="10.5" r="7.5" /><path d="m16 16 5 5M7.5 10.5l2 2 4-4" /></>,
+    'message-circle': <><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /><path d="M8 12h8" /></>,
   }
 
   return (
@@ -26,7 +29,7 @@ function WhyChooseUs() {
           title="WHY CHOOSE TRIMAX AUTO?"
           titleId="features-title"
           eyebrow="A CLEARER WAY TO ENQUIRE"
-          description="Editable information areas for the details Trimax Auto chooses to share."
+          description="A clear wholesale focus, with product information available through direct enquiry."
         />
         <div className="feature-grid">
           {homeFeatures.map((feature, index) => (
@@ -38,6 +41,12 @@ function WhyChooseUs() {
             </article>
           ))}
         </div>
+        <img
+          className="all-brands-wide-image"
+          src={allBrandsImage}
+          alt="Trimax Auto brands and spare-parts range"
+          loading="lazy"
+        />
       </Container>
     </section>
   )

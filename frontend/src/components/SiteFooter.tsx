@@ -1,6 +1,6 @@
 import { siteConfig } from '../config/site'
 import { Link } from 'react-router'
-import logo from '../assets/logo-transparent.png'
+import logo from '../assets/trimax logo.png'
 import Container from './Container'
 import SocialLinks from './SocialLinks'
 
@@ -29,9 +29,23 @@ function SiteFooter() {
         <section className="footer-column" aria-labelledby="footer-contact-heading">
           <h2 id="footer-contact-heading">Contact</h2>
           <ul className="footer-details">
-            <li>{siteConfig.contact.email}</li>
-            <li>{siteConfig.contact.phone}</li>
-            <li>{siteConfig.contact.address}</li>
+            <li>
+              <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+            </li>
+            {siteConfig.contact.phone.split(' / ').map((phone) => (
+              <li key={phone}>
+                <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {siteConfig.contact.address}
+              </a>
+            </li>
           </ul>
         </section>
 
@@ -48,7 +62,7 @@ function SiteFooter() {
 
       <Container className="footer-bottom">
         <p>© {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.</p>
-        <p>Automotive spare parts</p>
+        <p>Wholesale three-wheeler spare parts</p>
       </Container>
     </footer>
   )

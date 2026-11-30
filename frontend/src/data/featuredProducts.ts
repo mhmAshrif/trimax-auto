@@ -1,5 +1,5 @@
 import type { CatalogItem } from '../types/catalog'
-import vehicleImage from '../assets/image1.jpg'
+import productImagePlaceholder from '../assets/product-image-placeholder.svg'
 
 export type FeaturedProduct = CatalogItem & {
   brand: string
@@ -13,8 +13,8 @@ export const featuredProducts: FeaturedProduct[] = [
     name: 'Brake pad set',
     category: 'Braking',
     brand: 'Demonstration listing',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive image used for a demonstration product listing.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -22,8 +22,8 @@ export const featuredProducts: FeaturedProduct[] = [
     name: 'Engine oil filter',
     category: 'Engine',
     brand: 'Demonstration listing',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive image used for a demonstration product listing.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -31,8 +31,8 @@ export const featuredProducts: FeaturedProduct[] = [
     name: 'Drive chain kit',
     category: 'Drivetrain',
     brand: 'Demonstration listing',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive image used for a demonstration product listing.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -40,8 +40,8 @@ export const featuredProducts: FeaturedProduct[] = [
     name: 'Headlamp assembly',
     category: 'Lighting',
     brand: 'Demonstration listing',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive image used for a demonstration product listing.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
 ]

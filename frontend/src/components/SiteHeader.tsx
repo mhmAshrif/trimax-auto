@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { siteConfig } from '../config/site'
-import logo from '../assets/logo-transparent.png'
+import logo from '../assets/trimax logo.png'
 import Container from './Container'
 
 function SiteHeader() {

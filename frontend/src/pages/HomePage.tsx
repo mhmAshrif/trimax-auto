@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import AboutSection from '../components/home/AboutSection'
 import LeadershipSection from '../components/home/LeadershipSection'
 import BrandStrip from '../components/home/BrandStrip'
-import CompanyStats from '../components/home/CompanyStats'
 import ContactCallout from '../components/home/ContactCallout'
 import FeaturedProducts from '../components/home/FeaturedProducts'
 import HomeHero from '../components/home/HomeHero'
@@ -34,7 +33,6 @@ function HomePage() {
   return (
     <div className="homepage" ref={homepageRef}>
       <HomeHero />
-      <CompanyStats />
       <BrandStrip />
       <FeaturedProducts />
       <WhyChooseUs />

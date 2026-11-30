@@ -1,13 +1,28 @@
 
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AdminAuthProvider } from './auth/AdminAuthProvider'
 import AboutUsPage from './pages/AboutUsPage'
+import AdminDashboardPage from './pages/AdminDashboardPage'
+import AdminLoginPage from './pages/AdminLoginPage'
+import AdminProductsPage from './pages/AdminProductsPage'
+import AdminBrandsPage from './pages/AdminBrandsPage'
+import AdminCategoriesPage from './pages/AdminCategoriesPage'
 import BrandsPage from './pages/BrandsPage'
 import ContactUsPage from './pages/ContactUsPage'
 import HomePage from './pages/HomePage'
 import ProductsPage from './pages/ProductsPage'
 import ProductDetailsPage from './pages/ProductDetailsPage'
 import ServicesPage from './pages/ServicesPage'
+import AdminLayout from './layouts/AdminLayout'
 import SiteLayout from './layouts/SiteLayout'
+import ProtectedAdminRoute from './routes/ProtectedAdminRoute'
+import './admin-auth.css'
+import './admin-brands.css'
+import './admin-categories.css'
+import './admin-dashboard.css'
+import './admin-layout.css'
+import './admin-products.css'
+import './admin-product-images.css'
 import './homepage.css'
 import './about-page.css'
 import './brands-page.css'
@@ -21,17 +36,33 @@ import './futuristic-pages.css'
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<SiteLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="about" element={<AboutUsPage />} />
-          <Route path="services" element={<ServicesPage />} />
-          <Route path="contact" element={<ContactUsPage />} />
-          <Route path="brands" element={<BrandsPage />} />
-          <Route path="products" element={<ProductsPage />} />
-          <Route path="products/:productId" element={<ProductDetailsPage />} />
-        </Route>
-      </Routes>
+      <AdminAuthProvider>
+        <Routes>
+          <Route element={<SiteLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="about" element={<AboutUsPage />} />
+            <Route path="services" element={<ServicesPage />} />
+            <Route path="contact" element={<ContactUsPage />} />
+            <Route path="brands" element={<BrandsPage />} />
+            <Route path="products" element={<ProductsPage />} />
+            <Route path="products/:productId" element={<ProductDetailsPage />} />
+          </Route>
+          <Route path="admin/login" element={<AdminLoginPage />} />
+          <Route path="admin" element={<ProtectedAdminRoute />}>
+            <Route element={<AdminLayout />}>
+              <Route
+                index
+                element={<AdminDashboardPage />}
+              />
+              <Route path="dashboard" element={<Navigate to="/admin" replace />} />
+              <Route path="products" element={<AdminProductsPage />} />
+              <Route path="brands" element={<AdminBrandsPage />} />
+              <Route path="categories" element={<AdminCategoriesPage />} />
+              <Route path="*" element={<Navigate to="/admin" replace />} />
+            </Route>
+          </Route>
+        </Routes>
+      </AdminAuthProvider>
     </BrowserRouter>
   )
 }

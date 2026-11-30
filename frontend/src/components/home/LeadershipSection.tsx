@@ -11,7 +11,7 @@ function LeadershipSection({ showAboutLink = true }: { showAboutLink?: boolean }
             titleId="leadership-title"
             title="MEET OUR LEADERSHIP"
             eyebrow="THE PEOPLE BEHIND TRIMAX AUTO"
-            description="Leadership details and portraits are presented as editable placeholders where not yet confirmed."
+            description="The Trimax Auto leadership team serves a wholesale business focused exclusively on three-wheeler spare parts."
           />
           {showAboutLink && (
             <a className="button button-secondary" href="/about">About Trimax Auto <span aria-hidden="true">↗</span></a>
@@ -33,7 +33,7 @@ function LeadershipSection({ showAboutLink = true }: { showAboutLink?: boolean }
                 </div>
               )}
               <div className="leadership-card-copy">
-                <p className="leadership-card-index">DIRECTOR / 0{index + 1}</p>
+                <p className="leadership-card-index">FOUNDER / DIRECTOR / 0{index + 1}</p>
                 <p className="leadership-card-position">{director.position}</p>
                 <h3>{director.name}</h3>
                 <h4>{director.heading}</h4>

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
-import vehicleImage from '../assets/image1.jpg'
 import Container from '../components/Container'
 import SectionHeading from '../components/SectionHeading'
 import SecondaryButton from '../components/SecondaryButton'
 import LeadershipSection from '../components/home/LeadershipSection'
 import { aboutUsContent } from '../data/aboutUs'
+import aboutImage from '../assets/About image.png'
 
 const valueIcons: Record<(typeof aboutUsContent.values)[number]['icon'], ReactNode> = {
   range: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
@@ -25,8 +25,11 @@ function AboutUsPage() {
             <SecondaryButton href="/#contact">Contact Us <span aria-hidden="true">↗</span></SecondaryButton>
           </div>
           <figure className="about-page-image">
-            <img src={vehicleImage} alt="Red passenger car used as temporary automotive imagery for Trimax Auto." />
-            <figcaption>Temporary image. Replace with client-approved photography.</figcaption>
+            <img
+              src={aboutImage}
+              alt="Three-wheeler spare parts, including engine components, electrical parts, and shock absorbers."
+              loading="lazy"
+            />
           </figure>
         </Container>
       </section>
@@ -63,7 +66,7 @@ function AboutUsPage() {
             titleId="why-choose-title"
             title="WHY CHOOSE US"
             eyebrow="TRIMAX AUTO"
-            description="Editable information areas for the details Trimax Auto chooses to share."
+            description="A wholesale business focused exclusively on three-wheeler spare parts."
           />
           <div className="about-values-grid">
             {aboutUsContent.values.map((value, index) => (
@@ -89,7 +92,7 @@ function AboutUsPage() {
           <div>
             <p className="about-page-eyebrow"><span /> GET IN TOUCH</p>
             <h2 id="about-contact-title">Have a question for Trimax Auto?</h2>
-            <p>Contact us to discuss your automotive spare-parts enquiry.</p>
+            <p>Contact us with your wholesale enquiry about three-wheeler spare parts.</p>
           </div>
           <SecondaryButton href="/#contact">Contact Us <span aria-hidden="true">↗</span></SecondaryButton>
         </Container>

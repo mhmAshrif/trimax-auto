@@ -51,7 +51,7 @@ function ContactUsPage() {
             titleId="contact-page-title"
             title="CONTACT US"
             eyebrow="TRIMAX AUTO"
-            description="Get in touch with the Trimax Auto team. Contact information below is editable placeholder content."
+            description="Get in touch with the Trimax Auto team using the contact details below."
           />
         </Container>
       </section>
@@ -61,8 +61,8 @@ function ContactUsPage() {
           <SectionHeading
             titleId="contact-information-title"
             title="CONTACT INFORMATION"
-            eyebrow="DETAILS TO BE CONFIRMED"
-            description="Replace these fields with current business contact details before publishing."
+            eyebrow="GET IN TOUCH"
+            description="Call, email, or visit Trimax Auto."
           />
 
           <div className="contact-detail-list">
@@ -75,7 +75,7 @@ function ContactUsPage() {
           <div className="contact-whatsapp-panel">
             <div>
               <h3>WhatsApp Enquiry</h3>
-              <p>Use the configured placeholder number until the business contact is confirmed.</p>
+              <p>Message us on WhatsApp for product and service enquiries.</p>
             </div>
             <WhatsAppButton variant="inline" message="Hello, I would like to contact Trimax Auto." />
           </div>
@@ -152,11 +152,55 @@ function ContactUsPage() {
           </form>
         </section>
       </Container>
+
+      <Container className="contact-location-section">
+        <section className="contact-location-map" aria-labelledby="contact-location-title">
+          <div className="contact-location-map-heading">
+            <h2 id="contact-location-title">Visit Trimax Auto</h2>
+            <p>{siteConfig.contact.address}</p>
+          </div>
+          <iframe
+            title={`Map showing Trimax Auto at ${siteConfig.contact.address}`}
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.contact.address)}&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          <a
+            className="button button-secondary contact-location-map-link"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open location in Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      </Container>
     </div>
   )
 }
 
 function ContactDetail({ icon, label, value }: { icon: keyof typeof contactIcons; label: string; value: string }) {
+  const content =
+    icon === 'email' ? (
+      <a href={`mailto:${value}`}>{value}</a>
+    ) : icon === 'address' ? (
+      <a
+        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(value)}`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        {value}
+      </a>
+    ) : icon === 'phone' ? (
+      value.split(' / ').map((phone) => (
+        <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} key={phone}>
+          {phone}
+        </a>
+      ))
+    ) : (
+      value
+    )
+
   return (
     <div className="contact-detail">
       <span className="contact-detail-icon" aria-hidden="true">
@@ -166,7 +210,7 @@ function ContactDetail({ icon, label, value }: { icon: keyof typeof contactIcons
       </span>
       <div>
         <h3>{label}</h3>
-        <p>{value}</p>
+        <p>{content}</p>
       </div>
     </div>
   )

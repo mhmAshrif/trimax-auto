@@ -1,35 +1,35 @@
 export const aboutUsContent = {
   introduction:
-    'Trimax Auto is an automotive spare-parts company. Add a client-approved introduction to the business here.',
+    'Welcome to Trimax Auto, a wholesale source for three-wheeler spare parts in Sri Lanka. We help businesses and retailers explore parts for Piaggio, Bajaj, TVS and Mahindra models, with a broad selection across product categories and direct support for product enquiries. Our focus is on responsive service, reliable sourcing and helping customers find the parts their business needs.',
   whoWeAre:
-    'Use this space to describe the company, the customers it serves, and the parts categories it handles after those details are confirmed.',
+    'We serve the three-wheeler spare-parts market through a wholesale-focused business. Browse the product catalogue and contact our team to ask about a part or confirm its current availability.',
   mission:
-    'Add Trimax Auto’s confirmed mission statement here.',
+    'To serve Sri Lanka’s wholesale market for three-wheeler spare parts with clear product information and straightforward communication, helping business customers make informed enquiries.',
   vision:
-    'Add Trimax Auto’s confirmed vision statement here.',
+    'To become a trusted name in Sri Lanka’s wholesale three-wheeler spare-parts sector by building lasting business relationships and staying focused on the needs of wholesale customers.',
   values: [
     {
-      id: 'product-range',
-      title: 'Product Range',
-      description: 'Add confirmed product categories and catalogue information here.',
+      id: 'exclusive-focus',
+      title: 'Exclusive Focus',
+      description: 'Our business is focused on spare parts for three-wheelers.',
       icon: 'range',
     },
     {
-      id: 'customer-support',
-      title: 'Customer Support',
-      description: 'Describe the customer support channels confirmed by the team.',
+      id: 'wholesale',
+      title: 'Wholesale Business',
+      description: 'Our wholesale business is dedicated to three-wheeler spare parts.',
       icon: 'support',
     },
     {
-      id: 'quality-focus',
-      title: 'Quality Focus',
-      description: 'Share verified product and sourcing information when available.',
+      id: 'product-information',
+      title: 'Product Information',
+      description: 'Contact us to discuss product details and confirm current availability.',
       icon: 'quality',
     },
     {
-      id: 'easy-enquiries',
-      title: 'Easy Enquiries',
-      description: 'Contact the team to discuss a part or request more information.',
+      id: 'direct-enquiries',
+      title: 'Direct Enquiries',
+      description: 'Reach Trimax Auto by phone, email, or WhatsApp with a parts enquiry.',
       icon: 'enquiry',
     },
   ],

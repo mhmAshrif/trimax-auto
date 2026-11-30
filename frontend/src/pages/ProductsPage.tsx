@@ -1,19 +1,21 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import Container from '../components/Container'
 import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
 import ProductFilters from '../components/ProductFilters'
 import { demoProducts } from '../data/products'
+import { fetchPublicProducts } from '../services/publicProducts'
 
-const BRANDS = ['Piaggio', 'Bajaj', 'TVS', 'Mahindra']
-const CATEGORIES = [
+const DEMO_BRANDS = ['Piaggio', 'Bajaj', 'TVS', 'Mahindra']
+const DEMO_CATEGORIES = [
+  'Electrical Parts',
+  'Shocks & Absorbers',
   'Engine Parts',
   'Brake Parts',
-  'Electrical Parts',
-  'Suspension Parts',
   'Body Parts',
-  'Other Parts',
+  'Cables',
+  'Engine Oil',
 ]
 
 const SORT_OPTIONS = [
@@ -25,31 +27,81 @@ const SORT_OPTIONS = [
 type SortOrder = 'name-asc' | 'name-desc' | 'brand'
 const PAGE_SIZE_OPTIONS = [4, 8, 12]
 
+type CatalogueState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'loaded'; products: typeof demoProducts }
+
+function getProductBrands(product: (typeof demoProducts)[number]): string[] {
+  return product.brandNames ?? product.brand.split(',').map((brand) => brand.trim()).filter(Boolean)
+}
+
 function ProductsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const [catalogueState, setCatalogueState] = useState<CatalogueState>({
+    status: 'loading',
+  })
+  const [reloadKey, setReloadKey] = useState(0)
   const [searchName, setSearchName] = useState('')
   const [searchPartNumber, setSearchPartNumber] = useState('')
   const requestedBrand = searchParams.get('brand') ?? ''
-  const selectedBrand = BRANDS.includes(requestedBrand) ? requestedBrand : ''
   const [selectedCategory, setSelectedCategory] = useState('')
   const [sort, setSort] = useState<SortOrder>('name-asc')
   const [pageSize, setPageSize] = useState(4)
   const [page, setPage] = useState(1)
 
+  useEffect(() => {
+    const controller = new AbortController()
+
+    void fetchPublicProducts(controller.signal)
+      .then((products) => setCatalogueState({ status: 'loaded', products }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) {
+          return
+        }
+
+        setCatalogueState({
+          status: 'error',
+          message:
+            error instanceof Error ? error.message : 'The public product catalogue could not be loaded.',
+        })
+      })
+
+    return () => controller.abort()
+  }, [reloadKey])
+
+  const isLiveCatalogue =
+    catalogueState.status === 'loaded' && catalogueState.products.length > 0
+  const products = isLiveCatalogue ? catalogueState.products : demoProducts
+  const brands = useMemo(
+    () =>
+      isLiveCatalogue
+        ? Array.from(new Set(products.flatMap(getProductBrands))).sort()
+        : DEMO_BRANDS,
+    [isLiveCatalogue, products],
+  )
+  const categories = useMemo(
+    () =>
+      isLiveCatalogue
+        ? Array.from(new Set(products.map((product) => product.category))).sort()
+        : DEMO_CATEGORIES,
+    [isLiveCatalogue, products],
+  )
+  const selectedBrand = brands.includes(requestedBrand) ? requestedBrand : ''
   const filteredProducts = useMemo(() => {
     const normalizedName = searchName.trim().toLocaleLowerCase()
     const normalizedPartNumber = searchPartNumber.trim().toLocaleLowerCase()
 
-    return demoProducts.filter((product) => {
+    return products.filter((product) => {
       const matchesName = !normalizedName || product.name.toLocaleLowerCase().includes(normalizedName)
       const matchesPartNumber = !normalizedPartNumber ||
         product.partNumber?.toLocaleLowerCase().includes(normalizedPartNumber)
-      const matchesBrand = !selectedBrand || product.brand === selectedBrand
+      const matchesBrand = !selectedBrand || getProductBrands(product).includes(selectedBrand)
       const matchesCategory = !selectedCategory || product.category === selectedCategory
 
       return matchesName && matchesPartNumber && matchesBrand && matchesCategory
     })
-  }, [searchName, searchPartNumber, selectedBrand, selectedCategory])
+  }, [products, searchName, searchPartNumber, selectedBrand, selectedCategory])
 
   const sortedProducts = useMemo(() => {
     const products = [...filteredProducts]
@@ -109,16 +161,33 @@ function ProductsPage() {
           <SectionHeading
             title="OUR PRODUCTS"
             level={1}
-            description="Explore our range of automotive spare parts and find the right components for your requirements."
+            description="Browse three-wheeler spare-parts listings. Contact Trimax Auto to confirm product details and current availability."
           />
-          <p className="products-demo-notice">Demonstration catalogue. Product information shown is sample data.</p>
+          {!isLiveCatalogue && (
+            <p className="products-demo-notice" role="status">
+              {catalogueState.status === 'error'
+                ? `Live catalogue unavailable: ${catalogueState.message} Showing demonstration products.`
+                : catalogueState.status === 'loaded'
+                  ? 'No active products are available. Showing demonstration products.'
+                  : 'Loading the live catalogue. Showing demonstration products temporarily.'}
+              {catalogueState.status === 'error' && (
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={() => setReloadKey((key) => key + 1)}
+                >
+                  Retry
+                </button>
+              )}
+            </p>
+          )}
         </Container>
       </div>
 
       <Container className="products-content">
         <ProductFilters
-          brands={BRANDS}
-          categories={CATEGORIES}
+          brands={brands}
+          categories={categories}
           selectedBrand={selectedBrand}
           selectedCategory={selectedCategory}
           onBrandChange={changeBrand}
@@ -167,7 +236,7 @@ function ProductsPage() {
         ) : (
           <div className="products-empty-state" role="status">
             <h2>No matching products</h2>
-            <p>Try a different search term or clear your filters to see all demonstration products.</p>
+            <p>Try a different search term or clear your filters to see all listed products.</p>
             <button type="button" className="button button-secondary" onClick={clearFilters}>Clear filters</button>
           </div>
         )}

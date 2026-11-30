@@ -47,6 +47,24 @@
   padding-top: 40px;
 }
 
+.brand-directory-section + .brand-directory-section {
+  margin-top: 48px;
+}
+
+.brand-directory-section > h2 {
+  margin: 0 0 8px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.brand-directory-section > p {
+  margin: 0 0 20px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .brand-directory-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

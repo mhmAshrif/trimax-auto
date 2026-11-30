@@ -460,9 +460,18 @@
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--color-border);
   border-left: 1px solid var(--color-border);
+}
+
+.all-brands-wide-image {
+  width: 100%;
+  height: auto;
+  margin-top: 28px;
+  display: block;
+  border: 0;
+  box-shadow: none;
 }
 
 .feature-card {
@@ -546,6 +555,10 @@
   object-fit: cover;
   object-position: center 68%;
   filter: saturate(0.82) contrast(1.03) brightness(0.8);
+}
+
+.about-visual .business-focus-visual {
+  min-height: 100%;
 }
 
 .about-visual figcaption {
@@ -814,53 +827,6 @@
   justify-content: flex-end;
 }
 
-.company-stats-section {
-  padding-block: 22px 18px;
-  border-bottom: 1px solid var(--color-border);
-  background: #0a0e16;
-}
-
-.company-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-left: 1px solid var(--color-border);
-}
-
-.company-stat {
-  min-width: 0;
-  min-height: 112px;
-  padding: 18px 22px;
-  display: flex;
-  align-items: flex-start;
-  flex-direction: column;
-  justify-content: center;
-  border-right: 1px solid var(--color-border);
-}
-
-.company-stat p {
-  margin: 0;
-  color: var(--color-blue);
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.1;
-}
-
-.company-stat h2 {
-  margin: 7px 0 0;
-  color: var(--color-muted);
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.company-stats-disclaimer {
-  margin: 12px 0 0;
-  color: #788397;
-  font-size: 9px;
-  text-align: right;
-}
-
 .leadership-section {
   padding-block: 86px 92px;
   border-top: 1px solid var(--color-border);
@@ -997,24 +963,6 @@
 @media (max-width: 640px) {
   .brand-strip-cta {
     justify-content: flex-start;
-  }
-
-  .company-stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .company-stat {
-    min-height: 96px;
-    padding: 14px;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .company-stat p {
-    font-size: 28px;
-  }
-
-  .company-stats-disclaimer {
-    text-align: left;
   }
 
   .leadership-section {
@@ -1207,53 +1155,6 @@
   color: #a7b0c0;
 }
 
-.company-stats-section {
-  position: relative;
-  z-index: 2;
-  padding-block: 18px 15px;
-  border-bottom: 1px solid rgb(167 176 192 / 13%);
-  background: linear-gradient(180deg, rgb(21 27 39 / 94%), rgb(10 14 22 / 94%));
-  backdrop-filter: blur(18px);
-}
-
-.company-stats-grid {
-  border-top: 1px solid rgb(167 176 192 / 14%);
-  border-left: 1px solid rgb(167 176 192 / 14%);
-  background: linear-gradient(115deg, rgb(245 247 250 / 2%), transparent 65%);
-}
-
-.company-stat {
-  position: relative;
-  min-height: 124px;
-  padding-inline: 26px;
-  border-right-color: rgb(167 176 192 / 14%);
-  border-bottom: 1px solid rgb(167 176 192 / 14%);
-  background: linear-gradient(145deg, rgb(245 247 250 / 3%), transparent 68%);
-  backdrop-filter: blur(16px);
-  transition: background-color 220ms ease, transform 220ms ease;
-}
-
-.company-stat:hover {
-  z-index: 1;
-  background-color: rgb(23 107 255 / 7%);
-  transform: translateY(-2px);
-}
-
-.company-stat p {
-  font-size: 36px;
-  text-shadow: 0 0 22px rgb(23 107 255 / 22%);
-}
-
-.company-stat h2 {
-  color: #c1cad8;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
-.company-stats-disclaimer {
-  color: #8995a8;
-}
-
 .brands-section,
 .features-section,
 .leadership-section {
@@ -1317,6 +1218,42 @@
     linear-gradient(145deg, rgb(23 107 255 / 18%), rgb(21 27 39 / 78%) 70%),
     var(--color-card);
   box-shadow: inset 0 0 28px rgb(23 107 255 / 7%);
+}
+
+.other-brands {
+  margin-top: 40px;
+}
+
+.other-brands-title {
+  margin: 0 0 16px;
+  color: #d9deea;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.other-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.other-brand-card {
+  min-width: 0;
+  min-height: 100px;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(167 176 192 / 16%);
+  background: linear-gradient(145deg, rgb(245 247 250 / 4%), rgb(21 27 39 / 74%) 72%);
+}
+
+.other-brand-card img {
+  display: block;
+  width: min(100%, 150px);
+  height: 56px;
+  object-fit: contain;
 }
 
 .brand-name-piaggio {
@@ -1486,6 +1423,10 @@
   .product-image-wrap {
     height: 200px;
   }
+
+  .other-brands-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
@@ -1509,6 +1450,20 @@
 
   .home-hero-visual {
     height: auto;
+  }
+
+  .other-brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .other-brand-card {
+    min-height: 84px;
+    padding: 12px;
+  }
+
+  .other-brand-card img {
+    height: 48px;
   }
 
   .home-hero-visual::before {
@@ -1571,12 +1526,8 @@
 }
 
 @media (max-width: 640px) {
-  .homepage > section:not(.home-hero):not(.company-stats-section) {
+  .homepage > section:not(.home-hero) {
     padding-block: 64px;
-  }
-
-  .homepage > .company-stats-section {
-    padding-block: 28px;
   }
 }
 
@@ -1604,14 +1555,12 @@
   .leadership-card,
   .about-visual img,
   .home-hero-actions .button,
-  .company-stat,
   .brand-placeholder,
   .brand-scroll-controls button,
   .product-image-wrap img {
     transition: none;
   }
 
-  .company-stat:hover,
   .brand-placeholder:hover,
   .product-card:hover,
   .feature-card:hover,

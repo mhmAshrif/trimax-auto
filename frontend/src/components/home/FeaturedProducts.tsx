@@ -1,54 +1,86 @@
-import { featuredProducts } from '../../data/featuredProducts'
-import { Link } from 'react-router'
+import { useEffect, useState } from 'react'
 import Container from '../Container'
-import PrimaryButton from '../PrimaryButton'
 import SectionHeading from '../SectionHeading'
 import SecondaryButton from '../SecondaryButton'
-import WhatsAppButton from '../WhatsAppButton'
+import ProductCard from '../ProductCard'
+import { demoProducts, type Product } from '../../data/products'
+import { fetchPublicProducts } from '../../services/publicProducts'
+
+type CatalogueState =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'loaded'; products: Product[] }
 
 function FeaturedProducts() {
+  const [catalogueState, setCatalogueState] = useState<CatalogueState>({
+    status: 'loading',
+  })
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    void fetchPublicProducts(controller.signal)
+      .then((products) => setCatalogueState({ status: 'loaded', products }))
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) {
+          return
+        }
+
+        setCatalogueState({
+          status: 'error',
+          message:
+            error instanceof Error
+              ? error.message
+              : 'The product catalogue could not be loaded.',
+        })
+      })
+
+    return () => controller.abort()
+  }, [reloadKey])
+
+  const liveProducts =
+    catalogueState.status === 'loaded' ? catalogueState.products : []
+  const products = (liveProducts.length > 0 ? liveProducts : demoProducts).slice(0, 6)
+  const isShowingDemoProducts = liveProducts.length === 0
+
   return (
     <section className="products-section" id="products" aria-labelledby="products-title">
       <Container>
         <div className="products-heading-row">
           <SectionHeading
-            title="FEATURED PRODUCTS"
+            title="OUR PRODUCTS"
             titleId="products-title"
-            eyebrow="DEMONSTRATION CATALOGUE"
-            description="Sample listings for layout preview. Product details and imagery are placeholders."
+            eyebrow="THREE-WHEELER SPARE PARTS"
+            description="Explore spare parts for Bajaj, Piaggio, TVS and other three-wheelers, sourced from recognized brands with quality and reliability in mind."
           />
           <SecondaryButton href="/products" className="products-view-all">View All Products <span aria-hidden="true">↗</span></SecondaryButton>
         </div>
 
         <div className="product-grid">
-          {featuredProducts.map((product, index) => (
-            <article className="product-card" key={product.id}>
-              <div className="product-image-wrap">
-                <img
-                  src={product.imageUrl}
-                  alt={product.imageAlt}
-                  loading={index > 1 ? 'lazy' : 'eager'}
-                />
-                <span className="demo-label">DEMO ITEM</span>
-                <span className="product-image-index">0{index + 1}</span>
-              </div>
-              <div className="product-card-body">
-                <p className="product-category">{product.category}</p>
-                <h3>{product.name}</h3>
-                <p className="product-brand">{product.brand}</p>
-                <div className="product-actions">
-                  <Link className="button button-secondary" to={`/products/${product.id}`}>View Details</Link>
-                  <WhatsAppButton variant="inline" message={`Enquiry about demonstration item: ${product.name}`} />
-                </div>
-              </div>
-            </article>
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
 
-        <div className="products-footer">
-          <p>All listings and product visuals are for demonstration only.</p>
-          <PrimaryButton href="/contact">Ask about a part <span aria-hidden="true">↗</span></PrimaryButton>
-        </div>
+        {isShowingDemoProducts && (
+          <p className="products-demo-notice" role="status">
+            {catalogueState.status === 'error'
+              ? `Live catalogue unavailable: ${catalogueState.message} Showing sample products.`
+              : catalogueState.status === 'loaded'
+                ? 'No active products are available. Showing sample products.'
+                : 'Loading the live catalogue. Showing sample products temporarily.'}
+            {catalogueState.status === 'error' && (
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={() => setReloadKey((key) => key + 1)}
+              >
+                Retry
+              </button>
+            )}
+          </p>
+        )}
       </Container>
     </section>
   )

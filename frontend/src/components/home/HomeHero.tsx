@@ -11,19 +11,19 @@ function HomeHero() {
       </figure>
       <Container className="home-hero-grid">
         <div className="home-hero-copy">
-          <p className="home-eyebrow"><span /> TRIMAX AUTO <span className="eyebrow-slash">/</span> PARTS FOR THE ROAD AHEAD</p>
+          <p className="home-eyebrow"><span /> TRIMAX AUTO <span className="eyebrow-slash">/</span> WHOLESALE THREE-WHEELER PARTS</p>
           <h1 id="home-hero-title">
-            QUALITY AUTO PARTS.
-            <span>BUILT FOR PERFORMANCE.</span>
+            THREE-WHEELER SPARE PARTS.
+            <span>WHOLESALE SUPPLY.</span>
           </h1>
           <p className="home-hero-description">
-            Discover reliable automotive spare parts for the brands and vehicles you depend on.
+            Trimax Auto focuses exclusively on wholesale three-wheeler spare parts. Browse the catalogue or contact us to ask about products and availability.
           </p>
           <div className="home-hero-actions">
             <PrimaryButton href="/products">Explore Products <span aria-hidden="true">↗</span></PrimaryButton>
             <SecondaryButton href="/contact">Contact Us</SecondaryButton>
           </div>
-          <p className="home-hero-note">AUTOMOTIVE SPARE PARTS <span>/</span> PRODUCT CATALOGUE</p>
+          <p className="home-hero-note">THREE-WHEELER SPARE PARTS <span>/</span> WHOLESALE ENQUIRIES</p>
         </div>
       </Container>
     </section>

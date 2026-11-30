@@ -103,7 +103,59 @@
   color: var(--color-muted);
   font-size: 12px;
   line-height: 1.6;
+}
+
+.contact-detail p a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-detail p a:hover {
+  color: var(--color-text);
   overflow-wrap: anywhere;
+}
+
+.contact-location-section {
+  padding-top: 32px;
+}
+
+.contact-location-map {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #101722;
+}
+
+.contact-location-map-heading {
+  padding: 20px 22px;
+}
+
+.contact-location-map-heading h2 {
+  margin: 0 0 6px;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.contact-location-map-heading p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.contact-location-map iframe {
+  width: 100%;
+  height: 360px;
+  display: block;
+  border: 0;
+  background: var(--color-ink);
+}
+
+.contact-location-map-link {
+  min-height: 42px;
+  margin: 14px 22px 20px;
 }
 
 .contact-whatsapp-panel {
@@ -289,6 +341,14 @@
   .contact-page-layout {
     padding-top: 24px;
     gap: 16px;
+  }
+
+  .contact-location-section {
+    padding-top: 20px;
+  }
+
+  .contact-location-map iframe {
+    height: 280px;
   }
 
   .contact-information,

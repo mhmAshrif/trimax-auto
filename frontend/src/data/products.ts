@@ -1,14 +1,24 @@
 // Product data for demonstration only. Replace with real data for production.
 import type { CatalogItem } from '../types/catalog'
-import vehicleImage from '../assets/image1.jpg'
+import productImagePlaceholder from '../assets/product-image-placeholder.svg'
 
 export type Product = CatalogItem & {
   brand: string
+  brandNames?: string[]
   partNumber?: string
   category: string
   imageUrl: string
   imageAlt: string
-  isDemonstration: true
+  images?: ProductGalleryImage[]
+  slug?: string
+  isDemonstration: boolean
+}
+
+export type ProductGalleryImage = {
+  id: string
+  url: string
+  altText: string
+  isPrimary: boolean
 }
 
 export const demoProducts: Product[] = [
@@ -18,9 +28,9 @@ export const demoProducts: Product[] = [
     brand: 'Piaggio',
     partNumber: 'DEMO-PBG-1001',
     category: 'Brake Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -29,9 +39,9 @@ export const demoProducts: Product[] = [
     brand: 'Bajaj',
     partNumber: 'DEMO-BJG-2002',
     category: 'Engine Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -39,10 +49,10 @@ export const demoProducts: Product[] = [
     name: 'Drive Chain Kit',
     brand: 'TVS',
     partNumber: 'DEMO-TVS-3003',
-    category: 'Other Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    category: 'Cables',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -51,9 +61,9 @@ export const demoProducts: Product[] = [
     brand: 'Mahindra',
     partNumber: 'DEMO-MHD-4004',
     category: 'Electrical Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -61,10 +71,10 @@ export const demoProducts: Product[] = [
     name: 'Shock Absorber',
     brand: 'Piaggio',
     partNumber: 'DEMO-PBG-5005',
-    category: 'Suspension Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    category: 'Shocks & Absorbers',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -73,9 +83,9 @@ export const demoProducts: Product[] = [
     brand: 'Bajaj',
     partNumber: 'DEMO-BJG-6006',
     category: 'Body Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -84,9 +94,9 @@ export const demoProducts: Product[] = [
     brand: 'TVS',
     partNumber: 'DEMO-TVS-7007',
     category: 'Engine Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
   {
@@ -94,10 +104,21 @@ export const demoProducts: Product[] = [
     name: 'Clutch Cable',
     brand: 'Mahindra',
     partNumber: 'DEMO-MHD-8008',
-    category: 'Other Parts',
-    description: 'Demonstration listing. Replace with a client-confirmed product description.',
-    imageUrl: vehicleImage,
-    imageAlt: 'Temporary automotive photo placeholder; not a verified image of this part.',
+    category: 'Cables',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product details and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
+    isDemonstration: true,
+  },
+  {
+    id: 'demo-engine-oil',
+    name: 'Three-Wheeler Engine Oil',
+    brand: 'Mahindra',
+    partNumber: 'DEMO-MHD-9009',
+    category: 'Engine Oil',
+    description: 'Demonstration listing. Contact Trimax Auto to confirm product grade, product details, and current availability.',
+    imageUrl: productImagePlaceholder,
+    imageAlt: 'Illustrative placeholder; product photography has not been provided.',
     isDemonstration: true,
   },
 ]

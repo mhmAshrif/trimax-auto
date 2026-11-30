@@ -176,7 +176,13 @@
   transition: color 160ms ease;
 }
 
+.footer-details a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .footer-links a:hover,
+.footer-details a:hover,
 .footer-social-link:hover {
   color: var(--color-text);
 }

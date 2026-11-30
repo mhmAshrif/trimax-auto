@@ -2,32 +2,44 @@ export type HomeFeature = {
   id: string
   title: string
   description: string
-  icon: 'range' | 'support' | 'quality' | 'enquiry'
+  icon: 'shield-check' | 'package-check' | 'handshake' | 'truck' | 'search-check' | 'message-circle'
 }
 
 export const homeFeatures: HomeFeature[] = [
   {
-    id: 'product-range',
-    title: 'Product Range',
-    description: 'Add confirmed product categories and availability details here.',
-    icon: 'range',
+    id: 'quality-focused-parts',
+    title: 'Quality-Focused Parts',
+    description: 'We focus on providing spare parts selected to meet the needs of three-wheeler owners and businesses.',
+    icon: 'shield-check',
   },
   {
-    id: 'customer-support',
-    title: 'Customer Support',
-    description: 'Share the support channels and information confirmed by your team.',
-    icon: 'support',
+    id: 'wide-product-selection',
+    title: 'Wide Product Selection',
+    description: 'Explore a range of three-wheeler spare parts across different brands and categories.',
+    icon: 'package-check',
   },
   {
-    id: 'quality-focus',
-    title: 'Quality Focus',
-    description: 'Publish verified product and sourcing information when available.',
-    icon: 'quality',
+    id: 'customer-focused-service',
+    title: 'Customer-Focused Service',
+    description: 'We aim to understand your requirements and help you find the parts you need.',
+    icon: 'handshake',
   },
   {
-    id: 'easy-enquiries',
-    title: 'Easy Enquiries',
-    description: 'Contact Trimax Auto to discuss a part or request more information.',
-    icon: 'enquiry',
+    id: 'wholesale-solutions',
+    title: 'Wholesale Solutions',
+    description: 'Dedicated to serving wholesale spare parts requirements for businesses and retailers.',
+    icon: 'truck',
+  },
+  {
+    id: 'easy-product-discovery',
+    title: 'Easy Product Discovery',
+    description: 'Browse products by brand and category to find the spare parts you are looking for.',
+    icon: 'search-check',
+  },
+  {
+    id: 'easy-enquiry-support',
+    title: 'Easy Enquiry Support',
+    description: 'Contact us through WhatsApp, phone, or email to enquire about products and availability.',
+    icon: 'message-circle',
   },
 ]

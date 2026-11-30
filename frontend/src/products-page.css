@@ -24,6 +24,27 @@
   color: var(--color-text);
 }
 
+.products-demo-notice {
+  margin: 18px 0 0;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgb(244 183 85 / 28%);
+  background: rgb(244 183 85 / 5%);
+  color: #f4c46f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.products-demo-notice .button {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding-inline: 10px;
+  font-size: 10px;
+}
+
 .catalogue-product-card {
   min-width: 0;
 }

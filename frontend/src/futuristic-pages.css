@@ -15,11 +15,10 @@
   overflow: hidden;
   background-color: #080b12;
   background-image:
-    linear-gradient(90deg, rgb(8 11 18 / 98%) 0%, rgb(8 11 18 / 89%) 48%, rgb(8 11 18 / 70%) 100%),
-    linear-gradient(0deg, rgb(8 11 18 / 62%), transparent 72%),
-    url('./assets/image1.jpg');
-  background-position: center, center, center 57%;
-  background-size: cover;
+    radial-gradient(ellipse at 82% 48%, rgb(23 107 255 / 14%), transparent 40%),
+    linear-gradient(115deg, #080b12, #0d1420);
+  background-position: center, center;
+  background-size: cover, cover;
 }
 
 .products-page-heading::after,
@@ -45,6 +44,37 @@
 .product-details-heading > .container {
   position: relative;
   z-index: 1;
+}
+
+.business-focus-visual {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  padding: 32px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(rgb(23 107 255 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23 107 255 / 7%) 1px, transparent 1px),
+    radial-gradient(ellipse at 76% 32%, rgb(23 107 255 / 18%), transparent 48%),
+    linear-gradient(145deg, #111a29, #080b12);
+  background-size: 44px 44px, 44px 44px, cover, cover;
+}
+
+.business-focus-visual span {
+  color: #9dbdff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+.business-focus-visual strong {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 46px);
+  line-height: 1.1;
 }
 
 .products-page-heading .section-heading-title,

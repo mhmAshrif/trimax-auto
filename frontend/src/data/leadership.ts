@@ -1,3 +1,6 @@
+import mohamedRimasImage from '../assets/MR.MOHAMED RIMAS.jpeg'
+import mohamedRishanImage from '../assets/MR. MOHAMED RISHAN.jpeg'
+
 export type DirectorProfile = {
   id: string
   name: string
@@ -12,20 +15,22 @@ export type DirectorProfile = {
 export const leadershipProfiles: DirectorProfile[] = [
   {
     id: 'mohamed-rimas',
-    name: 'Mohamed Rimas',
-    position: 'Founder / Director',
-    heading: 'A Vision Built on Quality',
-    description: 'Add a client-approved introduction for Mohamed Rimas here. Confirm all personal details and wording before publishing.',
-    imageAlt: 'Director portrait to be supplied for Mohamed Rimas.',
-    imagePlaceholderLabel: 'Portrait for Mohamed Rimas to be supplied',
+    name: 'MR.MOHAMED RIMAS',
+    position: 'Founder / Director – Finance & Strategic Management',
+    heading: 'Finance & Strategic Management',
+    description: 'A finance professional holding a BSc in Applied Accounting and Finance, an MBA in Finance from the United Kingdom, partial qualification in Chartered Accountancy (CA), and membership of the Association of Accounting Technicians (MAAT). He leads the company’s financial strategy, business development and international sourcing initiatives, with a strong focus on establishing reliable supplier partnerships in India, competitive wholesale pricing, effective cost management and sustainable business growth. He is committed to strengthening TriMax Auto Parts’ position as a trusted wholesale distributor of Piaggio, Bajaj, TVS and Mahindra three-wheeler spare parts across Sri Lanka.',
+    imageAlt: 'Founder and Director MR.MOHAMED RIMAS.',
+    imagePlaceholderLabel: 'Director portrait unavailable',
+    imageUrl: mohamedRimasImage,
   },
   {
     id: 'mohamed-rishan',
-    name: 'Mohamed Rishan',
-    position: 'Founder / Director',
-    heading: 'Leadership profile to be confirmed',
-    description: 'Add a verified profile description after the director’s details and preferred wording are confirmed.',
-    imageAlt: 'Director portrait placeholder; image to be supplied after confirmation.',
-    imagePlaceholderLabel: 'Portrait to be supplied after confirmation',
+    name: 'MR. MOHAMED RISHAN',
+    position: 'Founder / Director – Business Operations & Distribution',
+    heading: 'Business Operations & Distribution',
+    description: 'Responsible for overseeing the overall business operations of TriMax Auto Parts, with a strong focus on wholesale distribution, inventory management, product sourcing coordination and customer relationship management. He plays a key role in ensuring the availability of essential spare parts for Piaggio, Bajaj, TVS and Mahindra three-wheelers, maintaining efficient stock levels, coordinating timely deliveries and strengthening the company’s islandwide distribution network. He is dedicated to building long-term business relationships with spare parts dealers, retailers, workshops and wholesale customers while ensuring reliable service, product availability and customer satisfaction throughout Sri Lanka.',
+    imageAlt: 'Founder and Director MR. MOHAMED RISHAN.',
+    imagePlaceholderLabel: 'Director portrait unavailable',
+    imageUrl: mohamedRishanImage,
   },
 ]

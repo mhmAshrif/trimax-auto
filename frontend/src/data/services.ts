@@ -1,38 +1,33 @@
-export type ServicePlaceholder = {
+export type ServiceInformation = {
   id: string
   title: string
   description: string
   icon: 'document' | 'conversation' | 'parts' | 'details'
-  isPlaceholder: true
 }
 
-export const services: ServicePlaceholder[] = [
+export const services: ServiceInformation[] = [
   {
-    id: 'service-area-one',
-    title: 'Service area to be confirmed',
-    description: 'Add a brief, client-approved description of this service before publishing.',
+    id: 'wholesale-supply',
+    title: 'Three-Wheeler Parts Wholesale',
+    description: 'Our business is dedicated exclusively to wholesale three-wheeler spare parts. Contact us with your business enquiry.',
     icon: 'document',
-    isPlaceholder: true,
   },
   {
-    id: 'service-area-two',
-    title: 'Service area to be confirmed',
-    description: 'Replace this placeholder with details confirmed by Trimax Auto.',
+    id: 'catalogue-enquiries',
+    title: 'Catalogue Enquiries',
+    description: 'Browse the published listings, then contact us with a product name or part number to discuss the item.',
     icon: 'conversation',
-    isPlaceholder: true,
   },
   {
-    id: 'service-area-three',
-    title: 'Service area to be confirmed',
-    description: 'Describe this service here once the business information is verified.',
+    id: 'availability-details',
+    title: 'Availability and Product Details',
+    description: 'Product details and stock may vary. Contact Trimax Auto directly to confirm current availability.',
     icon: 'parts',
-    isPlaceholder: true,
   },
   {
-    id: 'service-area-four',
-    title: 'Service area to be confirmed',
-    description: 'Add only services offered and confirmed by the Trimax Auto team.',
+    id: 'direct-contact',
+    title: 'Direct Wholesale Enquiries',
+    description: 'Reach our team by phone, email, or WhatsApp to discuss your three-wheeler spare-parts requirements.',
     icon: 'details',
-    isPlaceholder: true,
   },
 ]

@@ -64,10 +64,10 @@ function SocialLinks({ items, className = '', linkClassName = '', placeholderCla
         <span
           className={`social-link-content social-link-placeholder ${placeholderClassName}`.trim()}
           key={item.label}
-          aria-label={`${item.label} link to be added`}
+          aria-label={item.label}
         >
           <SocialIcon label={item.label} />
-          <span>{item.label} link to be added</span>
+          <span>{item.label}</span>
         </span>
       ))}
     </div>

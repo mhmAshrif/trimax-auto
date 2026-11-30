@@ -28,9 +28,9 @@ function ServicesPage() {
           <SectionHeading
             level={1}
             titleId="services-page-title"
-            title="OUR SERVICES"
+            title="WHOLESALE PARTS"
             eyebrow="TRIMAX AUTO"
-            description="Service details are being confirmed. The sections below are editable placeholders and do not describe confirmed offerings."
+            description="Trimax Auto focuses exclusively on wholesale three-wheeler spare parts. Contact us to ask about a product or confirm its current availability."
           />
         </Container>
       </section>
@@ -39,9 +39,9 @@ function ServicesPage() {
         <Container>
           <SectionHeading
             titleId="service-directory-title"
-            title="SERVICE INFORMATION"
-            eyebrow="DETAILS TO BE CONFIRMED"
-            description="Replace each placeholder with accurate information approved by the Trimax Auto team."
+            title="HOW WE CAN HELP"
+            eyebrow="THREE-WHEELER SPARE PARTS"
+            description="Browse the catalogue and contact our team directly with your wholesale enquiry."
           />
           <div className="services-grid">
             {services.map((service, index) => (
@@ -54,7 +54,7 @@ function ServicesPage() {
                   </span>
                   <span className="service-card-index">0{index + 1}</span>
                 </div>
-                <p className="service-card-status">PLACEHOLDER</p>
+                <p className="service-card-status">TRIMAX AUTO</p>
                 <h2>{service.title}</h2>
                 <p className="service-card-description">{service.description}</p>
               </article>
@@ -68,10 +68,10 @@ function ServicesPage() {
           <div>
             <p className="services-eyebrow"><span /> GET IN TOUCH</p>
             <h2 id="services-contact-title">Need more information?</h2>
-            <p>Send an enquiry to discuss your requirements with Trimax Auto.</p>
+            <p>Contact us to discuss a wholesale three-wheeler parts enquiry.</p>
           </div>
           <div className="services-contact-actions">
-            <WhatsAppButton variant="inline" message="Hello, I would like to enquire about Trimax Auto services." />
+            <WhatsAppButton variant="inline" message="Hello, I would like to enquire about wholesale three-wheeler spare parts." />
             <SecondaryButton href="/#contact">Contact Us <span aria-hidden="true">↗</span></SecondaryButton>
           </div>
         </Container>
