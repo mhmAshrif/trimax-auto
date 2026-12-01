@@ -960,6 +960,31 @@
   }
 }
 
+@media (max-width: 800px) {
+  .leadership-grid,
+  .leadership-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .leadership-portrait,
+  .leadership-portrait-placeholder {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .leadership-portrait {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .leadership-card-copy {
+    padding: 20px;
+  }
+}
+
 @media (max-width: 640px) {
   .brand-strip-cta {
     justify-content: flex-start;
@@ -980,30 +1005,25 @@
   }
 
   .leadership-card {
-    grid-template-columns: minmax(110px, 0.72fr) minmax(0, 1.28fr);
-  }
-
-  .leadership-portrait,
-  .leadership-portrait-placeholder {
-    min-height: 250px;
-  }
-
-  .leadership-card h3 {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 380px) {
-  .leadership-card {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .leadership-portrait,
   .leadership-portrait-placeholder {
-    height: 210px;
-    min-height: 210px;
+    width: 100%;
+    height: auto;
+    min-height: 0;
     border-right: 0;
     border-bottom: 1px solid var(--color-border);
+  }
+
+  .leadership-portrait {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .leadership-card h3 {
+    font-size: 18px;
   }
 }
 
@@ -1135,10 +1155,10 @@
 
 .home-hero-visual img,
 .home-hero-visual video {
-  object-position: center 64%;
+  object-position: center 18%;
+  transform: none;
   filter: saturate(0.78) contrast(1.12) brightness(0.72);
-  transform: scale(1.035);
-  animation: hero-visual-drift 22s ease-in-out infinite alternate;
+  animation: none;
 }
 
 .home-hero-visual figcaption {
@@ -1490,14 +1510,6 @@
     height: 170px;
   }
 
-  .leadership-card {
-    grid-template-columns: minmax(105px, 0.7fr) minmax(0, 1.3fr);
-  }
-
-  .leadership-card-copy {
-    padding: 17px 13px;
-  }
-
   .contact-callout::after {
     top: auto;
     right: -150px;
@@ -1510,18 +1522,6 @@
 @media (max-width: 380px) {
   .home-hero h1 {
     font-size: 41px;
-  }
-
-  .leadership-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .leadership-portrait,
-  .leadership-portrait-placeholder {
-    height: 210px;
-    min-height: 210px;
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
   }
 }
 

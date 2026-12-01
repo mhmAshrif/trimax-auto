@@ -62,7 +62,6 @@ function toProduct(record: PublicProductRecord): Product {
     imageUrl: primaryImage?.url ?? productImagePlaceholder,
     imageAlt: primaryImage?.altText ?? `No product image available for ${record.name}.`,
     images,
-    isDemonstration: false,
   }
 }
 

@@ -24,7 +24,7 @@
   color: var(--color-text);
 }
 
-.products-demo-notice {
+.products-catalogue-notice {
   margin: 18px 0 0;
   padding: 11px 13px;
   display: flex;
@@ -38,7 +38,7 @@
   line-height: 1.6;
 }
 
-.products-demo-notice .button {
+.products-catalogue-notice .button {
   flex: 0 0 auto;
   min-height: 32px;
   padding-inline: 10px;

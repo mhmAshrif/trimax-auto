@@ -3,7 +3,7 @@ import Container from '../Container'
 import SectionHeading from '../SectionHeading'
 import SecondaryButton from '../SecondaryButton'
 import ProductCard from '../ProductCard'
-import { demoProducts, type Product } from '../../data/products'
+import type { Product } from '../../data/products'
 import { fetchPublicProducts } from '../../services/publicProducts'
 
 type CatalogueState =
@@ -39,10 +39,8 @@ function FeaturedProducts() {
     return () => controller.abort()
   }, [reloadKey])
 
-  const liveProducts =
-    catalogueState.status === 'loaded' ? catalogueState.products : []
-  const products = (liveProducts.length > 0 ? liveProducts : demoProducts).slice(0, 6)
-  const isShowingDemoProducts = liveProducts.length === 0
+  const products =
+    catalogueState.status === 'loaded' ? catalogueState.products.slice(0, 6) : []
 
   return (
     <section className="products-section" id="products" aria-labelledby="products-title">
@@ -57,28 +55,34 @@ function FeaturedProducts() {
           <SecondaryButton href="/products" className="products-view-all">View All Products <span aria-hidden="true">↗</span></SecondaryButton>
         </div>
 
-        <div className="product-grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {products.length > 0 && (
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
 
-        {isShowingDemoProducts && (
-          <p className="products-demo-notice" role="status">
-            {catalogueState.status === 'error'
-              ? `Live catalogue unavailable: ${catalogueState.message} Showing sample products.`
-              : catalogueState.status === 'loaded'
-                ? 'No active products are available. Showing sample products.'
-                : 'Loading the live catalogue. Showing sample products temporarily.'}
-            {catalogueState.status === 'error' && (
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => setReloadKey((key) => key + 1)}
-              >
-                Retry
-              </button>
-            )}
+        {catalogueState.status === 'loading' && (
+          <p className="products-catalogue-notice" role="status">
+            Loading products from the live catalogue.
+          </p>
+        )}
+        {catalogueState.status === 'error' && (
+          <p className="products-catalogue-notice" role="alert">
+            Live catalogue unavailable: {catalogueState.message}
+            <button
+              type="button"
+              className="button button-secondary"
+              onClick={() => setReloadKey((key) => key + 1)}
+            >
+              Retry
+            </button>
+          </p>
+        )}
+        {catalogueState.status === 'loaded' && products.length === 0 && (
+          <p className="products-catalogue-notice" role="status">
+            No active products are currently available.
           </p>
         )}
       </Container>

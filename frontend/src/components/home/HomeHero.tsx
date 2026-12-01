@@ -1,4 +1,4 @@
-import heroVideo from '../../assets/home page video.mp4'
+import heroImage from '../../assets/Rainy Tuk-Tuk Night Drive (0.5x)-1.gif'
 import Container from '../Container'
 import PrimaryButton from '../PrimaryButton'
 import SecondaryButton from '../SecondaryButton'
@@ -7,7 +7,11 @@ function HomeHero() {
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
       <figure className="home-hero-visual">
-        <video src={heroVideo} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} />
+        <img
+          src={heroImage}
+          alt=""
+          aria-hidden="true"
+        />
       </figure>
       <Container className="home-hero-grid">
         <div className="home-hero-copy">

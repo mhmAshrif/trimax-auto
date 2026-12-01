@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import Container from '../components/Container'
-import PrimaryButton from '../components/PrimaryButton'
-import ProductCard from '../components/ProductCard'
 import SectionHeading from '../components/SectionHeading'
 import SecondaryButton from '../components/SecondaryButton'
 import WhatsAppButton from '../components/WhatsAppButton'
-import { demoProducts, type Product } from '../data/products'
+import type { Product } from '../data/products'
 import { ApiRequestError } from '../services/api'
 import { fetchPublicProduct } from '../services/publicProducts'
 
@@ -20,10 +18,9 @@ function ProductDetailsPage() {
   const [activeImageId, setActiveImageId] = useState<string | null>(null)
   const [remoteProductResult, setRemoteProductResult] =
     useState<RemoteProductResult | null>(null)
-  const demonstrationProduct = demoProducts.find((item) => item.id === productId)
 
   useEffect(() => {
-    if (!productId || demonstrationProduct) {
+    if (!productId) {
       return
     }
 
@@ -54,7 +51,7 @@ function ProductDetailsPage() {
       })
 
     return () => controller.abort()
-  }, [demonstrationProduct, productId, reloadKey])
+  }, [productId, reloadKey])
 
   const currentRemoteResult =
     remoteProductResult !== null &&
@@ -62,28 +59,10 @@ function ProductDetailsPage() {
     remoteProductResult.reloadKey === reloadKey
       ? remoteProductResult
       : null
-  const product =
-    demonstrationProduct ??
-    (currentRemoteResult?.status === 'loaded' ? currentRemoteResult.product : null)
+  const product = currentRemoteResult?.status === 'loaded' ? currentRemoteResult.product : null
   const primaryImage = product?.images?.find((image) => image.isPrimary) ?? product?.images?.[0]
   const activeImage =
     product?.images?.find((image) => image.id === activeImageId) ?? primaryImage
-  const relatedProducts = product?.isDemonstration
-    ? demoProducts
-        .filter(
-          (item) =>
-            item.id !== product.id &&
-            (item.brand === product.brand || item.category === product.category),
-        )
-        .sort((first, second) => {
-          const firstMatch =
-            Number(first.category === product.category) + Number(first.brand === product.brand)
-          const secondMatch =
-            Number(second.category === product.category) + Number(second.brand === product.brand)
-          return secondMatch - firstMatch || first.name.localeCompare(second.name)
-        })
-        .slice(0, 4)
-    : []
 
   if (!productId) {
     return (
@@ -91,7 +70,7 @@ function ProductDetailsPage() {
     )
   }
 
-  if (!demonstrationProduct && !currentRemoteResult) {
+  if (!currentRemoteResult) {
     return (
       <section className="product-not-found" role="status">
         <Container className="product-not-found-content">
@@ -134,10 +113,10 @@ function ProductDetailsPage() {
   }
 
   if (!product) {
-    return null
+    return <ProductNotFound message="This product is no longer available." />
   }
 
-  const enquiryMessage = `${product.isDemonstration ? 'Enquiry about sample three-wheeler part' : 'Enquiry about'} ${product.name}${product.partNumber ? `, part number ${product.partNumber}` : ''}`
+  const enquiryMessage = `Enquiry about ${product.name}${product.partNumber ? `, part number ${product.partNumber}` : ''}`
 
   return (
     <div className="product-details-page">
@@ -153,7 +132,7 @@ function ProductDetailsPage() {
             </ol>
           </nav>
           <p className="product-details-eyebrow">
-            {product.category.toUpperCase()} / {product.isDemonstration ? 'DEMONSTRATION ITEM' : 'PRODUCT'}
+            {product.category.toUpperCase()} / PRODUCT
           </p>
           <h1>{product.name}</h1>
         </Container>
@@ -172,9 +151,7 @@ function ProductDetailsPage() {
                   ? activeImage.isPrimary
                     ? 'Primary product image'
                     : 'Product image'
-                  : product.isDemonstration
-                    ? 'Illustrative placeholder; actual product image not provided'
-                    : 'No product image available'}
+                  : 'No product image available'}
               </figcaption>
             </figure>
             {product.images && product.images.length > 0 ? (
@@ -192,22 +169,12 @@ function ProductDetailsPage() {
                   </button>
                 ))}
               </div>
-            ) : product.isDemonstration ? (
-              <div className="product-gallery-thumbnails" aria-label="Product image gallery">
-                <div className="product-gallery-thumbnail is-active" aria-hidden="true">
-                  <img src={product.imageUrl} alt="" />
-                </div>
-                <p>Product photography to be supplied</p>
-              </div>
             ) : null}
           </div>
 
           <section className="product-details-summary" aria-labelledby="product-summary-title">
             <p className="product-details-eyebrow">PRODUCT INFORMATION</p>
             <h2 id="product-summary-title">{product.name}</h2>
-            {product.isDemonstration && (
-              <p className="product-demo-badge">Demonstration data</p>
-            )}
 
             <dl className="product-attributes">
               <div>
@@ -237,26 +204,6 @@ function ProductDetailsPage() {
         </div>
       </Container>
 
-      {relatedProducts.length > 0 && (
-        <section className="related-products-section" aria-labelledby="related-products-title">
-          <Container>
-            <SectionHeading
-              title="RELATED PRODUCTS"
-              titleId="related-products-title"
-              eyebrow="MORE FROM THE CATALOGUE"
-              description="Explore more products from the same brand or category."
-            />
-            <div className="related-products-grid">
-              {relatedProducts.map((relatedProduct) => (
-                <ProductCard key={relatedProduct.id} product={relatedProduct} />
-              ))}
-            </div>
-            <div className="related-products-back">
-              <PrimaryButton href="/products">Browse All Products</PrimaryButton>
-            </div>
-          </Container>
-        </section>
-      )}
     </div>
   )
 }

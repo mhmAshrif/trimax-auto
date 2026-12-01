@@ -4,19 +4,8 @@ import Container from '../components/Container'
 import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
 import ProductFilters from '../components/ProductFilters'
-import { demoProducts } from '../data/products'
+import type { Product } from '../data/products'
 import { fetchPublicProducts } from '../services/publicProducts'
-
-const DEMO_BRANDS = ['Piaggio', 'Bajaj', 'TVS', 'Mahindra']
-const DEMO_CATEGORIES = [
-  'Electrical Parts',
-  'Shocks & Absorbers',
-  'Engine Parts',
-  'Brake Parts',
-  'Body Parts',
-  'Cables',
-  'Engine Oil',
-]
 
 const SORT_OPTIONS = [
   { value: 'name-asc', label: 'Name: A to Z' },
@@ -30,9 +19,9 @@ const PAGE_SIZE_OPTIONS = [4, 8, 12]
 type CatalogueState =
   | { status: 'loading' }
   | { status: 'error'; message: string }
-  | { status: 'loaded'; products: typeof demoProducts }
+  | { status: 'loaded'; products: Product[] }
 
-function getProductBrands(product: (typeof demoProducts)[number]): string[] {
+function getProductBrands(product: Product): string[] {
   return product.brandNames ?? product.brand.split(',').map((brand) => brand.trim()).filter(Boolean)
 }
 
@@ -70,22 +59,17 @@ function ProductsPage() {
     return () => controller.abort()
   }, [reloadKey])
 
-  const isLiveCatalogue =
-    catalogueState.status === 'loaded' && catalogueState.products.length > 0
-  const products = isLiveCatalogue ? catalogueState.products : demoProducts
+  const products = useMemo(
+    () => catalogueState.status === 'loaded' ? catalogueState.products : [],
+    [catalogueState],
+  )
   const brands = useMemo(
-    () =>
-      isLiveCatalogue
-        ? Array.from(new Set(products.flatMap(getProductBrands))).sort()
-        : DEMO_BRANDS,
-    [isLiveCatalogue, products],
+    () => Array.from(new Set(products.flatMap(getProductBrands))).sort(),
+    [products],
   )
   const categories = useMemo(
-    () =>
-      isLiveCatalogue
-        ? Array.from(new Set(products.map((product) => product.category))).sort()
-        : DEMO_CATEGORIES,
-    [isLiveCatalogue, products],
+    () => Array.from(new Set(products.map((product) => product.category))).sort(),
+    [products],
   )
   const selectedBrand = brands.includes(requestedBrand) ? requestedBrand : ''
   const filteredProducts = useMemo(() => {
@@ -163,14 +147,14 @@ function ProductsPage() {
             level={1}
             description="Browse three-wheeler spare-parts listings. Contact Trimax Auto to confirm product details and current availability."
           />
-          {!isLiveCatalogue && (
-            <p className="products-demo-notice" role="status">
-              {catalogueState.status === 'error'
-                ? `Live catalogue unavailable: ${catalogueState.message} Showing demonstration products.`
-                : catalogueState.status === 'loaded'
-                  ? 'No active products are available. Showing demonstration products.'
-                  : 'Loading the live catalogue. Showing demonstration products temporarily.'}
-              {catalogueState.status === 'error' && (
+          {catalogueState.status === 'loading' && (
+            <p className="products-catalogue-notice" role="status">
+              Loading products from the live catalogue.
+            </p>
+          )}
+          {catalogueState.status === 'error' && (
+            <p className="products-catalogue-notice" role="alert">
+              Live catalogue unavailable: {catalogueState.message}
                 <button
                   type="button"
                   className="button button-secondary"
@@ -178,89 +162,99 @@ function ProductsPage() {
                 >
                   Retry
                 </button>
-              )}
             </p>
           )}
         </Container>
       </div>
 
       <Container className="products-content">
-        <ProductFilters
-          brands={brands}
-          categories={categories}
-          selectedBrand={selectedBrand}
-          selectedCategory={selectedCategory}
-          onBrandChange={changeBrand}
-          onCategoryChange={(category) => { setSelectedCategory(category); resetPage() }}
-          onClear={clearFilters}
-          searchName={searchName}
-          searchPartNumber={searchPartNumber}
-          onSearchNameChange={(value) => { setSearchName(value); resetPage() }}
-          onSearchPartNumberChange={(value) => { setSearchPartNumber(value); resetPage() }}
-          matchCount={filteredProducts.length}
-        />
-
-        <div className="products-toolbar">
-          <p className="products-result-count" aria-live="polite">
-            Showing {paginatedProducts.length ? (visiblePage - 1) * pageSize + 1 : 0}
-            –{Math.min(visiblePage * pageSize, sortedProducts.length)} of {sortedProducts.length} products
-          </p>
-          <div className="products-toolbar-controls">
-            <label htmlFor="products-sort">Sort by</label>
-          <select
-            id="products-sort"
-            value={sort}
-              onChange={(event) => { setSort(event.target.value as SortOrder); resetPage() }}
-          >
-              {SORT_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{option.label}</option>
-            ))}
-          </select>
-            <label htmlFor="products-page-size">Per page</label>
-            <select
-              id="products-page-size"
-              value={pageSize}
-              onChange={(event) => { setPageSize(Number(event.target.value)); resetPage() }}
-            >
-              {PAGE_SIZE_OPTIONS.map((size) => <option key={size} value={size}>{size}</option>)}
-            </select>
-          </div>
-        </div>
-
-        {paginatedProducts.length > 0 ? (
-          <div className="product-grid">
-            {paginatedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        ) : (
+        {catalogueState.status === 'loaded' && products.length === 0 ? (
           <div className="products-empty-state" role="status">
-            <h2>No matching products</h2>
-            <p>Try a different search term or clear your filters to see all listed products.</p>
-            <button type="button" className="button button-secondary" onClick={clearFilters}>Clear filters</button>
+            <h2>No products available</h2>
+            <p>Products added to the catalogue will appear here.</p>
           </div>
-        )}
+        ) : null}
 
-        {sortedProducts.length > pageSize && (
-          <nav className="products-pagination" aria-label="Product pages">
-            <button
-              className="button button-secondary"
-              onClick={() => setPage(visiblePage - 1)}
-              disabled={visiblePage === 1}
-              aria-label="Previous page"
-            >
-              Previous
-            </button>
-            <span aria-live="polite">Page {visiblePage} of {totalPages}</span>
-            <button
-              className="button button-secondary"
-              onClick={() => setPage(visiblePage + 1)}
-              disabled={visiblePage === totalPages}
-              aria-label="Next page"
-            >
-              Next
-            </button>
-          </nav>
+        {catalogueState.status === 'loaded' && products.length > 0 && (
+          <>
+            <ProductFilters
+              brands={brands}
+              categories={categories}
+              selectedBrand={selectedBrand}
+              selectedCategory={selectedCategory}
+              onBrandChange={changeBrand}
+              onCategoryChange={(category) => { setSelectedCategory(category); resetPage() }}
+              onClear={clearFilters}
+              searchName={searchName}
+              searchPartNumber={searchPartNumber}
+              onSearchNameChange={(value) => { setSearchName(value); resetPage() }}
+              onSearchPartNumberChange={(value) => { setSearchPartNumber(value); resetPage() }}
+              matchCount={filteredProducts.length}
+            />
+
+            <div className="products-toolbar">
+              <p className="products-result-count" aria-live="polite">
+                Showing {paginatedProducts.length ? (visiblePage - 1) * pageSize + 1 : 0}
+                –{Math.min(visiblePage * pageSize, sortedProducts.length)} of {sortedProducts.length} products
+              </p>
+              <div className="products-toolbar-controls">
+                <label htmlFor="products-sort">Sort by</label>
+                <select
+                  id="products-sort"
+                  value={sort}
+                  onChange={(event) => { setSort(event.target.value as SortOrder); resetPage() }}
+                >
+                  {SORT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>{option.label}</option>
+                  ))}
+                </select>
+                <label htmlFor="products-page-size">Per page</label>
+                <select
+                  id="products-page-size"
+                  value={pageSize}
+                  onChange={(event) => { setPageSize(Number(event.target.value)); resetPage() }}
+                >
+                  {PAGE_SIZE_OPTIONS.map((size) => <option key={size} value={size}>{size}</option>)}
+                </select>
+              </div>
+            </div>
+
+            {paginatedProducts.length > 0 ? (
+              <div className="product-grid">
+                {paginatedProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="products-empty-state" role="status">
+                <h2>No matching products</h2>
+                <p>Try a different search term or clear your filters to see all listed products.</p>
+                <button type="button" className="button button-secondary" onClick={clearFilters}>Clear filters</button>
+              </div>
+            )}
+
+            {sortedProducts.length > pageSize && (
+              <nav className="products-pagination" aria-label="Product pages">
+                <button
+                  className="button button-secondary"
+                  onClick={() => setPage(visiblePage - 1)}
+                  disabled={visiblePage === 1}
+                  aria-label="Previous page"
+                >
+                  Previous
+                </button>
+                <span aria-live="polite">Page {visiblePage} of {totalPages}</span>
+                <button
+                  className="button button-secondary"
+                  onClick={() => setPage(visiblePage + 1)}
+                  disabled={visiblePage === totalPages}
+                  aria-label="Next page"
+                >
+                  Next
+                </button>
+              </nav>
+            )}
+          </>
         )}
       </Container>
     </div>
