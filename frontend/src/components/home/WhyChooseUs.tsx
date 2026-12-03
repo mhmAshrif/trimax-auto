@@ -1,4 +1,3 @@
-import allBrandsImage from '../../assets/all-brands-wide.png'
 import { homeFeatures } from '../../data/homeFeatures'
 import Container from '../Container'
 import SectionHeading from '../SectionHeading'
@@ -41,12 +40,6 @@ function WhyChooseUs() {
             </article>
           ))}
         </div>
-        <img
-          className="all-brands-wide-image"
-          src={allBrandsImage}
-          alt="Trimax Auto brands and spare-parts range"
-          loading="lazy"
-        />
       </Container>
     </section>
   )

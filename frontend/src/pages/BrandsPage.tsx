@@ -3,7 +3,7 @@ import Container from '../components/Container'
 import SectionHeading from '../components/SectionHeading'
 import { brands, otherBrands, type BrandListing } from '../data/brands'
 
-function BrandCards({ items }: { items: BrandListing[] }) {
+function BrandCards({ items, showDescriptions = true }: { items: BrandListing[]; showDescriptions?: boolean }) {
   return (
     <div className="brand-directory-grid">
       {items.map((brand) => (
@@ -18,7 +18,7 @@ function BrandCards({ items }: { items: BrandListing[] }) {
           <div className={`brand-logo-placeholder brand-logo-${brand.id}`}>
             <img className="brand-logo-image" src={brand.logoUrl} alt={`${brand.name} logo`} />
           </div>
-          <p>{brand.description}</p>
+          {showDescriptions && <p>{brand.description}</p>}
           <Link
             className="button button-secondary brand-products-link"
             to={`/products?brand=${encodeURIComponent(brand.name)}`}
@@ -61,7 +61,7 @@ function BrandsPage() {
         <section className="brand-directory-section" aria-labelledby="other-brands-heading">
           <h2 id="other-brands-heading">Other Brands</h2>
           <p>Discover additional names featured across our broader parts selection.</p>
-          <BrandCards items={otherBrands} />
+          <BrandCards items={otherBrands} showDescriptions={false} />
         </section>
       </Container>
     </div>

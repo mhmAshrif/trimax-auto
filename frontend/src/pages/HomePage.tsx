@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import AboutSection from '../components/home/AboutSection'
 import LeadershipSection from '../components/home/LeadershipSection'
+import BrandRangeSection from '../components/home/BrandRangeSection'
 import BrandStrip from '../components/home/BrandStrip'
 import ContactCallout from '../components/home/ContactCallout'
 import FeaturedProducts from '../components/home/FeaturedProducts'
@@ -36,6 +37,7 @@ function HomePage() {
       <BrandStrip />
       <FeaturedProducts />
       <WhyChooseUs />
+      <BrandRangeSection />
       <AboutSection />
       <LeadershipSection />
       <ContactCallout />

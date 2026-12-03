@@ -50,15 +50,24 @@ function BrandStrip() {
           </div>
         </div>
         <div className="other-brands">
-          <h3 className="other-brands-title">OTHER BRANDS</h3>
-          <p className="other-brands-description">
-            Explore more brands across electrical, engine, bearing and other spare-parts categories.
-          </p>
-          <div className="other-brands-grid">
+          <div className="other-brands-heading">
+            <h3 className="other-brands-title">OTHER BRANDS</h3>
+            <p className="other-brands-description">
+              Explore more brands across electrical, engine, bearing and other spare-parts categories.
+            </p>
+          </div>
+          <div className="other-brands-orbit">
+            <div className="other-brands-hub" aria-hidden="true">
+              <span>TRIMAX AUTO</span>
+              <strong>Three-wheeler<br />parts range</strong>
+            </div>
             {otherBrands.map((brand) => (
-              <div className="other-brand-card" key={brand.id}>
-                <img src={brand.logoUrl} alt={`${brand.name} logo`} loading="lazy" />
-              </div>
+              <article className="other-brand-card" key={brand.id}>
+                <div className="other-brand-logo">
+                  <img src={brand.logoUrl} alt="" loading="lazy" />
+                </div>
+                <span>{brand.name}</span>
+              </article>
             ))}
           </div>
         </div>

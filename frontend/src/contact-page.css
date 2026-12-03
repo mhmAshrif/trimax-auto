@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
-  gap: 28px;
+  gap: 36px;
 }
 
 .contact-information,
@@ -340,7 +340,7 @@
 
   .contact-page-layout {
     padding-top: 24px;
-    gap: 16px;
+    gap: 24px;
   }
 
   .contact-location-section {

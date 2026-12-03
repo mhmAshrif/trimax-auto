@@ -9,7 +9,10 @@ function ContactCallout() {
         <div>
           <p className="home-eyebrow"><span /> ENQUIRIES <span className="eyebrow-slash">/</span> TRIMAX AUTO</p>
           <h2 id="contact-callout-title">LOOKING FOR A THREE-WHEELER PART?</h2>
-          <p>Contact Trimax Auto with your wholesale enquiry. Product details and current availability can be confirmed directly.</p>
+          <p>
+            Find the right three-wheeler spare parts with Trimax Auto. Explore our product range from trusted brands and get the parts you need.{' '}
+            <strong>Your next part is just a message away!</strong>
+          </p>
         </div>
         <div className="contact-callout-actions">
           <WhatsAppButton variant="inline" message="Hello, I would like to enquire about a three-wheeler spare part for wholesale." />

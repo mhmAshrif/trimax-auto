@@ -5,6 +5,16 @@
   --shadow-deep: 0 22px 54px rgb(0 0 0 / 38%), inset 0 1px 0 rgb(255 255 255 / 7%);
 }
 
+.products-page,
+.brands-page,
+.about-page,
+.services-page,
+.contact-page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 36px);
+}
+
 .products-page-heading,
 .brands-page-heading,
 .services-page-hero,
@@ -142,6 +152,143 @@
   box-shadow: 0 28px 60px rgb(0 0 0 / 46%), 0 0 26px rgb(23 107 255 / 13%), inset 0 1px 0 rgb(255 255 255 / 10%);
 }
 
+.product-card,
+.catalogue-product-card,
+.feature-card,
+.brand-directory-card,
+.service-card,
+.about-purpose-card,
+.about-value-card,
+.leadership-card,
+.contact-information,
+.contact-form-panel,
+.contact-whatsapp-panel,
+.contact-location-map,
+.product-details-summary,
+.product-gallery-main,
+.product-gallery-thumbnail,
+.about-page-image,
+.about-visual {
+  transition: border-color 220ms ease, box-shadow 220ms ease, filter 220ms ease, transform 220ms ease;
+}
+
+.product-card:hover,
+.product-card:active,
+.product-card:focus-within,
+.catalogue-product-card:hover,
+.catalogue-product-card:active,
+.catalogue-product-card:focus-within,
+.feature-card:hover,
+.feature-card:active,
+.feature-card:focus-within,
+.brand-directory-card:hover,
+.brand-directory-card:active,
+.brand-directory-card:focus-within,
+.service-card:hover,
+.service-card:active,
+.service-card:focus-within,
+.about-purpose-card:hover,
+.about-purpose-card:active,
+.about-purpose-card:focus-within,
+.about-value-card:hover,
+.about-value-card:active,
+.about-value-card:focus-within,
+.leadership-card:hover,
+.leadership-card:active,
+.leadership-card:focus-within,
+.contact-information:hover,
+.contact-information:active,
+.contact-information:focus-within,
+.contact-form-panel:hover,
+.contact-form-panel:active,
+.contact-form-panel:focus-within,
+.contact-whatsapp-panel:hover,
+.contact-whatsapp-panel:active,
+.contact-whatsapp-panel:focus-within,
+.contact-location-map:hover,
+.contact-location-map:active,
+.contact-location-map:focus-within,
+.product-details-summary:hover,
+.product-details-summary:active,
+.product-details-summary:focus-within,
+.product-gallery-main:hover,
+.product-gallery-main:active,
+.product-gallery-main:focus-within,
+.product-gallery-thumbnail:hover,
+.product-gallery-thumbnail:active,
+.product-gallery-thumbnail:focus-visible,
+.about-page-image:hover,
+.about-page-image:active,
+.about-page-image:focus-within,
+.about-visual:hover,
+.about-visual:active,
+.about-visual:focus-within {
+  z-index: 1;
+  border-color: rgb(221 232 255 / 78%);
+  box-shadow:
+    0 0 0 1px rgb(23 107 255 / 20%),
+    0 0 24px rgb(23 107 255 / 24%),
+    0 0 36px rgb(217 70 239 / 14%),
+    0 0 44px rgb(34 197 94 / 10%),
+    0 24px 54px rgb(0 0 0 / 34%);
+  filter: brightness(1.045) saturate(1.08);
+}
+
+.product-card:hover img,
+.product-card:active img,
+.product-card:focus-within img,
+.catalogue-product-card:hover img,
+.catalogue-product-card:active img,
+.catalogue-product-card:focus-within img,
+.brand-directory-card:hover img,
+.brand-directory-card:active img,
+.brand-directory-card:focus-within img,
+.about-page-image:hover img,
+.about-page-image:active img,
+.about-visual:hover img,
+.about-visual:active img,
+.product-gallery-main:hover img,
+.product-gallery-main:active img {
+  filter:
+    saturate(1.18)
+    brightness(1.08)
+    drop-shadow(0 0 8px rgb(23 107 255 / 48%))
+    drop-shadow(0 0 13px rgb(217 70 239 / 28%));
+}
+
+.feature-card:hover .feature-icon,
+.feature-card:active .feature-icon,
+.feature-card:focus-within .feature-icon,
+.service-card:hover .service-icon,
+.service-card:active .service-icon,
+.service-card:focus-within .service-icon,
+.about-value-card:hover .about-value-icon,
+.about-value-card:active .about-value-icon,
+.about-value-card:focus-within .about-value-icon {
+  border-color: rgb(221 232 255 / 78%);
+  box-shadow:
+    inset 0 0 18px rgb(23 107 255 / 18%),
+    0 0 16px rgb(23 107 255 / 32%),
+    0 0 24px rgb(217 70 239 / 18%);
+}
+
+.other-brand-card:hover .other-brand-logo,
+.other-brand-card:active .other-brand-logo {
+  background:
+    linear-gradient(125deg, rgb(23 107 255 / 28%), rgb(139 92 246 / 22%) 34%, rgb(236 72 153 / 19%) 62%, rgb(34 197 94 / 16%)),
+    radial-gradient(ellipse, rgb(245 247 250 / 12%), transparent 72%);
+  box-shadow: 0 0 18px rgb(23 107 255 / 32%), 0 0 26px rgb(217 70 239 / 18%);
+}
+
+.other-brand-card:hover img,
+.other-brand-card:active img {
+  filter:
+    saturate(1.18)
+    brightness(1.08)
+    drop-shadow(0 0 7px rgb(23 107 255 / 50%))
+    drop-shadow(0 0 12px rgb(217 70 239 / 28%));
+}
+
 .brand-directory-card.is-featured {
   border-color: rgb(23 107 255 / 68%);
   background:
@@ -191,11 +338,27 @@
 }
 
 .product-card:hover .product-image-wrap img,
+.product-card:active .product-image-wrap img,
+.product-card:focus-within .product-image-wrap img,
+.catalogue-product-card:hover img,
+.catalogue-product-card:active img,
+.catalogue-product-card:focus-within img,
+.brand-directory-card:hover img,
+.brand-directory-card:active img,
+.brand-directory-card:focus-within img,
 .product-gallery-main:hover img,
+.product-gallery-main:active img,
 .about-page-image:hover img,
-.about-visual:hover img {
+.about-page-image:active img,
+.about-visual:hover img,
+.about-visual:active img {
   transform: scale(1.035);
-  filter: saturate(1.08) brightness(0.94) contrast(1.06);
+  filter:
+    saturate(1.18)
+    brightness(1.08)
+    contrast(1.04)
+    drop-shadow(0 0 8px rgb(23 107 255 / 48%))
+    drop-shadow(0 0 13px rgb(217 70 239 / 28%));
 }
 
 .products-content > .product-filters,
@@ -301,14 +464,24 @@
 
 @media (prefers-reduced-motion: reduce) {
   .product-card,
+  .catalogue-product-card,
+  .feature-card,
   .brand-directory-card,
   .service-card,
   .about-purpose-card,
   .about-value-card,
   .contact-information,
   .contact-form-panel,
+  .contact-whatsapp-panel,
+  .contact-location-map,
   .product-details-summary,
+  .product-gallery-main,
+  .product-gallery-thumbnail,
   .leadership-card,
+  .about-page-image,
+  .about-visual,
+  .other-brand-logo,
+  .catalogue-product-card img,
   .product-image-wrap img,
   .product-gallery-main img,
   .about-page-image img,
@@ -323,10 +496,32 @@
   .about-purpose-card:hover,
   .about-value-card:hover,
   .leadership-card:hover,
+  .feature-card:hover,
+  .feature-card:active,
+  .feature-card:focus-within,
+  .catalogue-product-card:hover img,
+  .catalogue-product-card:active img,
+  .catalogue-product-card:focus-within img,
   .product-card:hover .product-image-wrap img,
+  .product-card:active .product-image-wrap img,
+  .product-card:focus-within .product-image-wrap img,
   .product-gallery-main:hover img,
+  .product-gallery-main:active img,
   .about-page-image:hover img,
-  .about-visual:hover img {
+  .about-page-image:active img,
+  .about-visual:hover img,
+  .about-visual:active img {
     transform: none;
   }
+
+  .other-brand-card:hover .other-brand-logo,
+  .other-brand-card:active .other-brand-logo {
+    transform: none;
+  }
+}
+
+.other-brand-card:hover > span,
+.other-brand-card:active > span {
+  color: #fff;
+  text-shadow: 0 0 10px rgb(23 107 255 / 56%), 0 0 16px rgb(217 70 239 / 36%);
 }

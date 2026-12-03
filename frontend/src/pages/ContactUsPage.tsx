@@ -51,7 +51,7 @@ function ContactUsPage() {
             titleId="contact-page-title"
             title="CONTACT US"
             eyebrow="TRIMAX AUTO"
-            description="Get in touch with the Trimax Auto team using the contact details below."
+            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product enquiries and support. Contact Trimax Auto through phone, email, or WhatsApp, and we'll be happy to help!"
           />
         </Container>
       </section>
