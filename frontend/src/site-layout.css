@@ -537,11 +537,18 @@ button:focus-visible {
   }
 
   .footer-bottom {
-    min-height: 72px;
-    align-items: flex-start;
+    min-height: auto;
+    padding-block: 12px;
+    align-items: center;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    gap: 2px;
+  }
+
+  .footer-bottom p {
+    width: 100%;
+    line-height: 1.35;
+    text-align: center;
   }
 
   .whatsapp-button {

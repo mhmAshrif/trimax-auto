@@ -28,7 +28,7 @@ function HomeHero() {
             <PrimaryButton href="/products">Explore Products <span aria-hidden="true">↗</span></PrimaryButton>
             <SecondaryButton href="/contact">Contact Us</SecondaryButton>
           </div>
-          <p className="home-hero-note">THREE-WHEELER SPARE PARTS <span>/</span> WHOLESALE ENQUIRIES</p>
+          <p className="home-hero-note">THREE-WHEELER SPARE PARTS <span>/</span> WHOLESALE INQUIRIES</p>
         </div>
       </Container>
     </section>
