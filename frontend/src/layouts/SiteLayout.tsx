@@ -1,10 +1,17 @@
-import { useEffect } from 'react'
-import { Outlet } from 'react-router'
+import { useEffect, useLayoutEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
 import SiteFooter from '../components/SiteFooter'
 import SiteHeader from '../components/SiteHeader'
 import WhatsAppButton from '../components/WhatsAppButton'
 
 function SiteLayout() {
+  const location = useLocation()
+
+  useLayoutEffect(() => {
+    if (location.hash) return
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location.hash, location.pathname])
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -140,7 +147,7 @@ function SiteLayout() {
       window.removeEventListener('touchcancel', resetTouch)
       if (animationFrame) cancelAnimationFrame(animationFrame)
     }
-  }, [])
+  }, [location.pathname])
 
   return (
     <>

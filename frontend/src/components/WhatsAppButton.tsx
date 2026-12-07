@@ -7,7 +7,8 @@ type WhatsAppButtonProps = {
 
 function WhatsAppButton({ variant = 'floating', message }: WhatsAppButtonProps) {
   const phoneNumber = siteConfig.whatsappPhoneNumber.replace(/\D/g, '')
-  const query = message ? `?text=${encodeURIComponent(message)}` : ''
+  const inquiryMessage = message?.trim() || 'Hello, I would like to enquire about three-wheeler spare parts.'
+  const query = `?text=${encodeURIComponent(inquiryMessage)}`
 
   return (
     <a

@@ -182,10 +182,6 @@ function ProductDetailsPage() {
                 <dd>{product.brand}</dd>
               </div>
               <div>
-                <dt>Part number</dt>
-                <dd>{product.partNumber ?? 'Not provided'}</dd>
-              </div>
-              <div>
                 <dt>Category</dt>
                 <dd>{product.category}</dd>
               </div>
