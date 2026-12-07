@@ -183,7 +183,7 @@ function AdminCategoriesPage() {
     <section className="admin-categories-page" aria-labelledby="admin-categories-title">
       <div className="admin-categories-heading">
         <div>
-          <p className="admin-page-eyebrow">TRIMAX AUTO / CATALOGUE</p>
+          <p className="admin-page-eyebrow">TRIMAX AUTO PARTS / CATALOGUE</p>
           <h2 id="admin-categories-title">Categories</h2>
           <p>Organize and manage the categories used across the product catalogue.</p>
         </div>

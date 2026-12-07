@@ -818,7 +818,8 @@
     padding-block: 48px;
   }
 
-  .contact-callout h2 {
+  .contact-callout h2,
+  .delivery-callout h2 {
     font-size: 29px;
   }
 
@@ -1363,37 +1364,27 @@
   aspect-ratio: 1.6;
   padding: 24px;
   display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 10px;
+  place-items: center;
   border: 1px solid rgb(23 107 255 / 30%);
   border-radius: 50%;
   background:
     radial-gradient(circle at 50% 35%, rgb(23 107 255 / 18%), transparent 62%),
     #0b1019;
   box-shadow: 0 0 50px rgb(23 107 255 / 12%), inset 0 0 30px rgb(23 107 255 / 7%);
-  text-align: center;
   transform: translate(-50%, -50%);
 }
 
-.other-brands-hub > span {
-  color: #9dbdff;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-}
-
-.other-brands-hub > strong {
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1.35;
+.other-brands-hub img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .other-brand-card {
   position: absolute;
-  top: var(--orbit-y);
-  left: var(--orbit-x);
+  top: 0;
+  left: 0;
   width: 118px;
   min-width: 0;
   padding: 0;
@@ -1403,45 +1394,42 @@
   gap: 7px;
   border: 0;
   background: transparent;
-  transform: translate(-50%, -50%);
+  offset-path: ellipse(40% 40% at 50% 50%);
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  animation: other-brand-orbit 48s linear infinite;
 }
 
 .other-brand-card:hover {
-  transform: translate(-50%, calc(-50% - 4px));
+  transform: translateY(-4px);
 }
 
-.other-brand-card:nth-of-type(1) { --orbit-x: 50%; --orbit-y: 10%; }
-.other-brand-card:nth-of-type(2) { --orbit-x: 70%; --orbit-y: 14%; }
-.other-brand-card:nth-of-type(3) { --orbit-x: 86%; --orbit-y: 30%; }
-.other-brand-card:nth-of-type(4) { --orbit-x: 90%; --orbit-y: 50%; }
-.other-brand-card:nth-of-type(5) { --orbit-x: 86%; --orbit-y: 70%; }
-.other-brand-card:nth-of-type(6) { --orbit-x: 70%; --orbit-y: 86%; }
-.other-brand-card:nth-of-type(7) { --orbit-x: 50%; --orbit-y: 90%; }
-.other-brand-card:nth-of-type(8) { --orbit-x: 30%; --orbit-y: 86%; }
-.other-brand-card:nth-of-type(9) { --orbit-x: 14%; --orbit-y: 70%; }
-.other-brand-card:nth-of-type(10) { --orbit-x: 10%; --orbit-y: 50%; }
-.other-brand-card:nth-of-type(11) { --orbit-x: 14%; --orbit-y: 30%; }
-.other-brand-card:nth-of-type(12) { --orbit-x: 30%; --orbit-y: 14%; }
+@keyframes other-brand-orbit {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
 
 .other-brand-logo {
-  width: 94px;
-  height: 60px;
+  width: 112px;
+  height: 70px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(245 247 250 / 11%), rgb(245 247 250 / 3%) 70%, transparent);
-  transition: background-color 180ms ease, transform 180ms ease;
+  transition: transform 180ms ease;
 }
 
 .other-brand-card:hover .other-brand-logo {
-  background-color: rgb(23 107 255 / 12%);
   transform: scale(1.08);
 }
 
 .other-brand-card img {
   display: block;
-  width: 70px;
-  height: 42px;
+  width: 94px;
+  height: 56px;
   object-fit: contain;
 }
 
@@ -1476,6 +1464,8 @@
     position: static;
     width: auto;
     transform: none;
+    offset-path: none;
+    animation: none;
   }
 
   .other-brand-card:hover {
@@ -1681,13 +1671,13 @@
   }
 
   .other-brand-logo {
-    width: 78px;
-    height: 50px;
+    width: 82px;
+    height: 56px;
   }
 
   .other-brand-card img {
-    width: 58px;
-    height: 36px;
+    width: 74px;
+    height: 46px;
   }
 
   .home-hero-visual::before {
@@ -1743,6 +1733,41 @@
   }
 }
 
+.homepage > section.delivery-callout {
+  border-block: 1px solid var(--color-border);
+  background:
+    linear-gradient(110deg, rgb(23 107 255 / 12%), transparent 56%),
+    #101724;
+}
+
+.delivery-callout-inner {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.delivery-callout h2,
+.delivery-callout p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.delivery-callout h2 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.delivery-callout p {
+  color: var(--color-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .homepage > section.home-reveal,
   .homepage > section.home-reveal.is-revealed {
@@ -1754,7 +1779,8 @@
   .home-hero::after,
   .home-hero-visual img,
   .home-hero-visual video,
-  .brand-track-rail {
+  .brand-track-rail,
+  .other-brand-card {
     animation: none;
   }
 

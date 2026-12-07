@@ -17,7 +17,7 @@ function AboutSection() {
         </figure>
         <div className="about-copy">
           <SectionHeading
-            title="ABOUT TRIMAX AUTO"
+            title="ABOUT TRIMAX AUTO PARTS"
             titleId="about-title"
             eyebrow="COMPANY PROFILE"
             description={aboutUsContent.introduction}

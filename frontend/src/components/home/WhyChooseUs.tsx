@@ -3,7 +3,7 @@ import Container from '../Container'
 import SectionHeading from '../SectionHeading'
 import type { HomeFeature } from '../../data/homeFeatures'
 
-function FeatureIcon({ icon }: { icon: HomeFeature['icon'] }) {
+export function FeatureIcon({ icon }: { icon: HomeFeature['icon'] }) {
   const paths = {
     'shield-check': <><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></>,
     'package-check': <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" /><path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 12v9" /><path d="m9 8.5 6-3.4M9 15l2 2 4-4" /></>,
@@ -25,7 +25,7 @@ function WhyChooseUs() {
     <section className="features-section" id="services" aria-labelledby="features-title">
       <Container>
         <SectionHeading
-          title="WHY CHOOSE TRIMAX AUTO?"
+          title="WHY CHOOSE TRIMAX AUTO PARTS?"
           titleId="features-title"
           eyebrow="A CLEARER WAY TO ENQUIRE"
           description="A clear wholesale focus, with product information available through direct enquiry."

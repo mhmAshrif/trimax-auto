@@ -342,7 +342,7 @@ function AdminProductsPage() {
     <section className="admin-products-page" aria-labelledby="admin-products-title">
       <div className="admin-products-heading">
         <div>
-          <p className="admin-page-eyebrow">TRIMAX AUTO / CATALOGUE</p>
+          <p className="admin-page-eyebrow">TRIMAX AUTO PARTS / CATALOGUE</p>
           <h2 id="admin-products-title">Products</h2>
           <p>Review and manage product details, inventory, and visibility.</p>
         </div>

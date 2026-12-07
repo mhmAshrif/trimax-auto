@@ -29,8 +29,8 @@ function ServicesPage() {
             level={1}
             titleId="services-page-title"
             title="WHOLESALE PARTS"
-            eyebrow="TRIMAX AUTO"
-            description="Discover a wide selection of three-wheeler spare parts at Trimax Auto, dedicated to wholesale supply. We focus on quality, variety, and dependable service to support your business needs. Partner with us for the parts your customers are looking for!"
+            eyebrow="TRIMAX AUTO PARTS"
+            description="Discover a wide selection of three-wheeler spare parts at TriMax Auto Parts, dedicated to wholesale supply. We focus on quality, variety, and dependable service to support your business needs. Partner with us for the parts your customers are looking for!"
           />
         </Container>
       </section>
@@ -54,7 +54,7 @@ function ServicesPage() {
                   </span>
                   <span className="service-card-index">0{index + 1}</span>
                 </div>
-                <p className="service-card-status">TRIMAX AUTO</p>
+                <p className="service-card-status">TRIMAX AUTO PARTS</p>
                 <h2>{service.title}</h2>
                 <p className="service-card-description">{service.description}</p>
               </article>

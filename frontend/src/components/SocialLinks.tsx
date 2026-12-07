@@ -21,10 +21,10 @@ function SocialIcon({ label }: { label: string }) {
 
   if (label === 'Instagram') {
     return (
-      <svg className="social-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle className="social-link-icon-dot" cx="17.6" cy="6.7" r="1" />
+      <svg className="social-link-icon social-instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4.5" />
+        <circle className="social-link-icon-dot" cx="17.5" cy="6.5" r="1.25" />
       </svg>
     )
   }
@@ -33,6 +33,14 @@ function SocialIcon({ label }: { label: string }) {
     return (
       <svg className="social-link-icon" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M13.7 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6H17V3.8c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.5v3h2.8v8h3.4Z" />
+      </svg>
+    )
+  }
+
+  if (label === 'TikTok') {
+    return (
+      <svg className="social-link-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12.5.2h3.9c.1 1.5.6 3 1.7 4.1 1.1 1.1 2.6 1.6 4.1 1.8v4.1c-1.4-.1-2.7-.4-3.9-1-.6-.3-1.1-.6-1.6-1v8.8c-.1 1.4-.5 2.8-1.4 3.9-1.3 1.9-3.5 3.2-5.9 3.2-1.4.1-2.9-.3-4.1-1.1-2-1.3-3.4-3.6-3.4-6-.1-1.5.4-3 1.2-4.2 1.3-2 3.7-3.3 6.1-3.4h.8v4.5c-1-.3-2.1-.2-3.1.3-.7.4-1.2 1-1.5 1.7-.2.6-.2 1.2-.1 1.8.2 1.7 2.1 3 3.8 2.7 1.1-.2 2-1.1 2.2-2.2 0-.2.1-.4.1-.6V.2Z" />
       </svg>
     )
   }
@@ -58,16 +66,15 @@ function SocialLinks({ items, className = '', linkClassName = '', placeholderCla
           aria-label={item.label}
         >
           <SocialIcon label={item.label} />
-          <span>{item.label}</span>
         </a>
       ) : (
         <span
           className={`social-link-content social-link-placeholder ${placeholderClassName}`.trim()}
           key={item.label}
+          role="img"
           aria-label={item.label}
         >
           <SocialIcon label={item.label} />
-          <span>{item.label}</span>
         </span>
       ))}
     </div>

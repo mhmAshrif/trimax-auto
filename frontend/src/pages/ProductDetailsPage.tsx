@@ -193,7 +193,7 @@ function ProductDetailsPage() {
 
             <div className="product-description">
               <h3>Description</h3>
-              <p>{product.description ?? 'Product details are not provided. Contact Trimax Auto for more information.'}</p>
+              <p>{product.description ?? 'Product details are not provided. Contact TriMax Auto Parts for more information.'}</p>
             </div>
 
             <div className="product-details-actions">

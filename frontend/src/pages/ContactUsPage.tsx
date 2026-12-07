@@ -50,8 +50,8 @@ function ContactUsPage() {
             level={1}
             titleId="contact-page-title"
             title="CONTACT US"
-            eyebrow="TRIMAX AUTO"
-            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product enquiries and support. Contact Trimax Auto through phone, email, or WhatsApp, and we'll be happy to help!"
+            eyebrow="TRIMAX AUTO PARTS"
+            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product enquiries and support. Contact TriMax Auto Parts through phone, email, or WhatsApp, and we'll be happy to help!"
           />
         </Container>
       </section>
@@ -62,7 +62,7 @@ function ContactUsPage() {
             titleId="contact-information-title"
             title="CONTACT INFORMATION"
             eyebrow="GET IN TOUCH"
-            description="Call, email, or visit Trimax Auto."
+            description="Call, email, or visit TriMax Auto Parts."
           />
 
           <div className="contact-detail-list">
@@ -77,7 +77,7 @@ function ContactUsPage() {
               <h3>WhatsApp Enquiry</h3>
               <p>Message us on WhatsApp for product and service enquiries.</p>
             </div>
-            <WhatsAppButton variant="inline" message="Hello, I would like to contact Trimax Auto." />
+            <WhatsAppButton variant="inline" message="Hello, I would like to contact TriMax Auto Parts." />
           </div>
 
           <div className="contact-socials">
@@ -156,11 +156,11 @@ function ContactUsPage() {
       <Container className="contact-location-section">
         <section className="contact-location-map" aria-labelledby="contact-location-title">
           <div className="contact-location-map-heading">
-            <h2 id="contact-location-title">Visit Trimax Auto</h2>
+            <h2 id="contact-location-title">Visit TriMax Auto Parts</h2>
             <p>{siteConfig.contact.address}</p>
           </div>
           <iframe
-            title={`Map showing Trimax Auto at ${siteConfig.contact.address}`}
+            title={`Map showing TriMax Auto Parts at ${siteConfig.contact.address}`}
             src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.contact.address)}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

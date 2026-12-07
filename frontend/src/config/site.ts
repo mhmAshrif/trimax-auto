@@ -4,8 +4,8 @@ export const contactPhoneNumbers = [
 ] as const
 
 export const siteConfig = {
-  companyName: 'Trimax Auto',
-  companyDescription: 'Wholesale supply of spare parts focused exclusively on three-wheelers.',
+  companyName: 'TriMax Auto Parts',
+  companyDescription: 'Your Trusted Wholesale Partner for Genuine Three-Wheeler Spare Parts.',
   whatsappPhoneNumber: import.meta.env.VITE_WHATSAPP_PHONE || '94770474546',
   contact: {
     email: 'info@trimaxauto.lk',
@@ -21,9 +21,16 @@ export const siteConfig = {
     { label: 'Services', href: '/services' },
     { label: 'Contact Us', href: '/contact' },
   ],
+  footerBrands: [
+    'Piaggio Parts',
+    'Bajaj Parts',
+    'TVS Parts',
+    'Mahindra Parts',
+  ],
   socialLinks: [
     { label: 'LinkedIn', url: '' },
     { label: 'Instagram', url: '' },
     { label: 'Facebook', url: '' },
+    { label: 'TikTok', url: '' },
   ],
 } as const

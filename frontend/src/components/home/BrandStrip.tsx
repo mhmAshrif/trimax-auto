@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react'
 import { useRef } from 'react'
 import { featuredBrands, otherBrands } from '../../data/brands'
+import companyLogo from '../../assets/trimax-logo-transparent.png'
 import Container from '../Container'
 import SectionHeading from '../SectionHeading'
 import SecondaryButton from '../SecondaryButton'
@@ -57,18 +59,24 @@ function BrandStrip() {
             </p>
           </div>
           <div className="other-brands-orbit">
-            <div className="other-brands-hub" aria-hidden="true">
-              <span>TRIMAX AUTO</span>
-              <strong>Three-wheeler<br />parts range</strong>
+            <div className="other-brands-hub">
+              <img src={companyLogo} alt="TriMax Auto Parts" />
             </div>
-            {otherBrands.map((brand) => (
-              <article className="other-brand-card" key={brand.id}>
-                <div className="other-brand-logo">
-                  <img src={brand.logoUrl} alt="" loading="lazy" />
-                </div>
-                <span>{brand.name}</span>
-              </article>
-            ))}
+            {otherBrands.map((brand, index) => {
+              const orbitStyle: CSSProperties = {
+                offsetDistance: `${(index / otherBrands.length) * 100}%`,
+                animationDelay: `-${(index / otherBrands.length) * 48}s`,
+              }
+
+              return (
+                <article className="other-brand-card" key={brand.id} style={orbitStyle}>
+                  <div className="other-brand-logo">
+                    <img src={brand.logoUrl} alt="" loading="lazy" />
+                  </div>
+                  <span>{brand.name}</span>
+                </article>
+              )
+            })}
           </div>
         </div>
         <div className="brand-strip-cta">

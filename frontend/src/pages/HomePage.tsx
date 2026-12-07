@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import AboutSection from '../components/home/AboutSection'
+import DeliveryCallout from '../components/home/DeliveryCallout'
 import LeadershipSection from '../components/home/LeadershipSection'
 import BrandRangeSection from '../components/home/BrandRangeSection'
 import BrandStrip from '../components/home/BrandStrip'
@@ -41,6 +42,7 @@ function HomePage() {
       <AboutSection />
       <LeadershipSection />
       <ContactCallout />
+      <DeliveryCallout />
     </div>
   )
 }

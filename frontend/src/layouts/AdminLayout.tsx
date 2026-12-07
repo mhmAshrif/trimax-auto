@@ -70,7 +70,7 @@ function AdminLayout() {
 
       <aside className="admin-sidebar" aria-label="Admin sidebar">
         <div className="admin-sidebar-brand">
-          <img src={logo} alt="Trimax Auto Parts" />
+          <img src={logo} alt="TriMax Auto Parts" />
           <span className="admin-sidebar-monogram" aria-hidden="true">
             T
           </span>
@@ -129,7 +129,7 @@ function AdminLayout() {
               <span aria-hidden="true">{isSidebarCollapsed ? '→' : '←'}</span>
             </button>
             <div>
-              <p className="admin-topbar-eyebrow">TRIMAX AUTO / ADMIN</p>
+              <p className="admin-topbar-eyebrow">TRIMAX AUTO PARTS / ADMIN</p>
               <h1>{pageTitle}</h1>
             </div>
           </div>

@@ -42,4 +42,16 @@ export const homeFeatures: HomeFeature[] = [
     description: 'Contact us through WhatsApp, phone, or email to enquire about products and availability.',
     icon: 'message-circle',
   },
+  {
+    id: 'genuine-oem-parts',
+    title: 'Genuine OEM Parts',
+    description: 'Access genuine OEM spare parts designed to meet original equipment standards.',
+    icon: 'shield-check',
+  },
+  {
+    id: 'competitive-prices-special-offers',
+    title: 'Competitive Prices & Special Offers',
+    description: 'Explore attractive price ranges and special offers on selected spare parts.',
+    icon: 'package-check',
+  },
 ]

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { siteConfig } from '../config/site'
-import logo from '../assets/trimax logo.png'
+import logo from '../assets/trimax-logo-transparent.png'
 import Container from './Container'
 
 function SiteHeader() {
@@ -16,9 +16,14 @@ function SiteHeader() {
         <Link
           className="wordmark"
           to="/"
-          aria-label="Trimax Auto home"
+          aria-label="TriMax Auto Parts home"
         >
-          <img className="wordmark-logo" src={logo} alt="Trimax Auto Parts" />
+          <span className="header-brand">
+            <img className="wordmark-logo" src={logo} alt="TriMax Auto Parts" />
+            <span className="header-tagline">
+              YOUR DIRECT IMPORTER &amp; TRUSTED WHOLESALE PARTNER FOR THREE WHEEL SPARE PARTS
+            </span>
+          </span>
         </Link>
 
         <nav

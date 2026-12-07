@@ -21,7 +21,7 @@ export const services: ServiceInformation[] = [
   {
     id: 'availability-details',
     title: 'Availability and Product Details',
-    description: 'Product details and stock may vary. Contact Trimax Auto directly to confirm current availability.',
+    description: 'Product details and stock may vary. Contact TriMax Auto Parts directly to confirm current availability.',
     icon: 'parts',
   },
   {

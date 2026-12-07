@@ -165,7 +165,7 @@ function AdminBrandsPage() {
     <section className="admin-brands-page" aria-labelledby="admin-brands-title">
       <div className="admin-brands-heading">
         <div>
-          <p className="admin-page-eyebrow">TRIMAX AUTO / CATALOGUE</p>
+          <p className="admin-page-eyebrow">TRIMAX AUTO PARTS / CATALOGUE</p>
           <h2 id="admin-brands-title">Brands</h2>
           <p>Manage the brands represented in your product catalogue.</p>
         </div>

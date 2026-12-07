@@ -10,11 +10,11 @@ function LeadershipSection({ showAboutLink = true }: { showAboutLink?: boolean }
           <SectionHeading
             titleId="leadership-title"
             title="MEET OUR LEADERSHIP"
-            eyebrow="THE PEOPLE BEHIND TRIMAX AUTO"
-            description="The Trimax Auto leadership team serves a wholesale business focused exclusively on three-wheeler spare parts."
+            eyebrow="THE PEOPLE BEHIND TRIMAX AUTO PARTS"
+            description="The TriMax Auto leadership team serves a wholesale business focused exclusively on three-wheeler spare parts."
           />
           {showAboutLink && (
-            <a className="button button-secondary" href="/about">About Trimax Auto <span aria-hidden="true">↗</span></a>
+            <a className="button button-secondary" href="/about">About TriMax Auto Parts <span aria-hidden="true">↗</span></a>
           )}
         </div>
 

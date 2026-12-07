@@ -213,7 +213,7 @@ function AdminDashboardPage() {
     <section className="admin-dashboard" aria-labelledby="admin-dashboard-title">
       <div className="admin-dashboard-intro">
         <div>
-          <p className="admin-page-eyebrow">TRIMAX AUTO / LIVE OVERVIEW</p>
+          <p className="admin-page-eyebrow">TRIMAX AUTO PARTS / LIVE OVERVIEW</p>
           <h2 id="admin-dashboard-title">Dashboard</h2>
           <p>Current catalogue totals and the latest customer activity.</p>
         </div>

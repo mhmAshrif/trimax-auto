@@ -50,7 +50,7 @@ function FeaturedProducts() {
             title="OUR PRODUCTS"
             titleId="products-title"
             eyebrow="THREE-WHEELER SPARE PARTS"
-            description="Explore spare parts for Bajaj, Piaggio, TVS and other three-wheelers, sourced from recognized brands with quality and reliability in mind."
+            description="Explore spare parts for Piaggio, Bajaj, TVS and Mahindra, sourced from recognized brands with quality and reliability in mind."
           />
           <SecondaryButton href="/products" className="products-view-all">View All Products <span aria-hidden="true">↗</span></SecondaryButton>
         </div>

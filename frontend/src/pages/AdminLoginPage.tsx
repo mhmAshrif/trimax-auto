@@ -122,7 +122,7 @@ function AdminLoginPage() {
   return (
     <main className="admin-auth-page">
       <section className="admin-login-card" aria-labelledby="admin-login-title">
-        <img className="admin-login-logo" src={logo} alt="Trimax Auto Parts" />
+        <img className="admin-login-logo" src={logo} alt="TriMax Auto Parts" />
         <p className="admin-login-eyebrow">ADMIN PORTAL</p>
         <h1 id="admin-login-title">Welcome back</h1>
         <p className="admin-login-description">

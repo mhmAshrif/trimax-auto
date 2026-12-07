@@ -15,14 +15,14 @@ function HomeHero() {
       </figure>
       <Container className="home-hero-grid">
         <div className="home-hero-copy">
-          <p className="home-eyebrow"><span /> TRIMAX AUTO <span className="eyebrow-slash">/</span> WHOLESALE THREE-WHEELER PARTS</p>
+          <p className="home-eyebrow"><span /> TRIMAX AUTO PARTS <span className="eyebrow-slash">/</span> WHOLESALE THREE-WHEELER PARTS</p>
           <h1 id="home-hero-title">
             THREE-WHEELER SPARE PARTS.
             <span>WHOLESALE SUPPLY.</span>
           </h1>
           <p className="home-hero-description">
-            Discover a wide range of three-wheeler spare parts at Trimax Auto. We are dedicated to wholesale supply, offering products across leading brands and essential parts categories. Find the parts you need with ease and connect with our team for product enquiries and support.{' '}
-            <strong>Your trusted destination for three-wheeler spare parts.</strong>
+            Discover a comprehensive range of genuine three-wheeler spare parts  at TriMax Auto Parts. We specialise in the wholesale supply and distribution of genuine spare parts for leading three-wheeler brands, including Piaggio, Bajaj, TVS and Mahindra. From essential components to a wide range of replacement parts, we are committed to providing quality products, reliable supply and trusted wholesale service across Sri Lanka. Explore our product range and connect with our team for product enquiries and assistance.{' '}
+            <strong>Your Trusted Wholesale Partner for Genuine Three-Wheeler Spare Parts.</strong>
           </p>
           <div className="home-hero-actions">
             <PrimaryButton href="/products">Explore Products <span aria-hidden="true">↗</span></PrimaryButton>
