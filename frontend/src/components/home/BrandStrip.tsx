@@ -60,7 +60,7 @@ function BrandStrip() {
           </div>
           <div className="other-brands-orbit">
             <div className="other-brands-hub">
-              <img src={companyLogo} alt="TriMax Auto Parts" />
+              <img src={companyLogo} alt="Trimax Auto Parts" />
             </div>
             {otherBrands.map((brand, index) => {
               const orbitStyle: CSSProperties = {

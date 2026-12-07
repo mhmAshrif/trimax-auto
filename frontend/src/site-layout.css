@@ -167,6 +167,11 @@
   font-size: 15px;
 }
 
+.footer-logo {
+  width: 180px;
+  height: 90px;
+}
+
 .footer-column h2 {
   margin: 2px 0 18px;
   color: var(--color-text);
@@ -401,7 +406,7 @@
   position: fixed;
   z-index: 15;
   right: 24px;
-  bottom: 24px;
+  bottom: 88px;
   min-height: 52px;
   padding: 0 18px 0 14px;
   font-size: 12px;
@@ -517,8 +522,8 @@ button:focus-visible {
   }
 
   .footer-logo {
-    width: 104px;
-    height: 52px;
+    width: 130px;
+    height: 65px;
   }
 
   .footer-main {
@@ -541,7 +546,7 @@ button:focus-visible {
 
   .whatsapp-button {
     right: 16px;
-    bottom: 16px;
+    bottom: 88px;
     min-height: 48px;
     padding-inline: 14px;
   }

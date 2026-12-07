@@ -5,6 +5,7 @@ import LeadershipSection from '../components/home/LeadershipSection'
 import WhyChooseUsValues from '../components/home/WhyChooseUsValues'
 import { aboutUsContent } from '../data/aboutUs'
 import aboutImage from '../assets/About image.png'
+import threeWheelerBrandsImage from '../assets/all-brands-twheel.png'
 
 function AboutUsPage() {
   return (
@@ -29,27 +30,34 @@ function AboutUsPage() {
 
       <section className="about-who-section" aria-labelledby="who-we-are-title">
         <Container className="about-who-layout">
-          <p className="about-page-eyebrow">01 <span>/</span> OUR COMPANY</p>
-          <div>
-            <SectionHeading level={2} titleId="who-we-are-title" title="WHO WE ARE" />
+          <div className="about-who-copy">
+            <p className="about-page-eyebrow">01 <span>/</span> OUR COMPANY</p>
+            <SectionHeading level={2} titleId="who-we-are-title" title="WHO WE ARE ?" />
             <p className="about-section-copy">{aboutUsContent.whoWeAre}</p>
           </div>
-          <span className="about-monogram" aria-hidden="true">TA</span>
+          <figure className="about-who-image">
+            <img
+              src={threeWheelerBrandsImage}
+              alt="Yellow three-wheelers representing the Piaggio, Bajaj, TVS, and Mahindra parts we supply."
+              loading="lazy"
+            />
+          </figure>
         </Container>
       </section>
 
       <section className="about-purpose-section" aria-label="Our mission and vision">
         <Container className="about-purpose-grid">
           <article className="about-purpose-card">
-            <p className="about-page-eyebrow">02 <span>/</span> OUR MISSION</p>
-            <SectionHeading title="OUR MISSION" />
-            <p>{aboutUsContent.mission}</p>
-          </article>
-          <article className="about-purpose-card">
-            <p className="about-page-eyebrow">03 <span>/</span> OUR VISION</p>
+            <p className="about-page-eyebrow">02 <span>/</span> OUR VISION</p>
             <SectionHeading title="OUR VISION" />
             <p>{aboutUsContent.vision}</p>
           </article>
+          <article className="about-purpose-card">
+            <p className="about-page-eyebrow">03 <span>/</span> OUR MISSION</p>
+            <SectionHeading title="OUR MISSION" />
+            <p>{aboutUsContent.mission}</p>
+          </article>
+
         </Container>
       </section>
 
@@ -61,7 +69,7 @@ function AboutUsPage() {
         <Container className="about-contact-inner">
           <div>
             <p className="about-page-eyebrow"><span /> GET IN TOUCH</p>
-            <h2 id="about-contact-title">Have a question for TriMax Auto Parts?</h2>
+            <h2 id="about-contact-title">Have a question for Trimax Auto Parts?</h2>
             <p>Contact us with your wholesale enquiry about three-wheeler spare parts.</p>
           </div>
           <SecondaryButton href="/#contact">Contact Us <span aria-hidden="true">↗</span></SecondaryButton>

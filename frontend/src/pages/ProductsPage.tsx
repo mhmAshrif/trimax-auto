@@ -145,7 +145,7 @@ function ProductsPage() {
           <SectionHeading
             title="OUR PRODUCTS"
             level={1}
-            description="Browse three-wheeler spare-parts listings. Contact TriMax Auto Parts to confirm product details and current availability."
+            description="Browse three-wheeler spare-parts listings. Contact Trimax Auto Parts to confirm product details and current availability."
           />
           {catalogueState.status === 'loading' && (
             <p className="products-catalogue-notice" role="status">

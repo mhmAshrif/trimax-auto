@@ -31,7 +31,7 @@ function ContactUsPage() {
 
     setFeedback({
       type: 'notice',
-      message: 'Message submission is not connected yet. No message was sent. Please use the contact details or WhatsApp enquiry instead.',
+      message: 'Message submission is not connected yet. No message was sent. Please use the contact details or WhatsApp inquiry instead.',
     })
   }
 
@@ -51,7 +51,7 @@ function ContactUsPage() {
             titleId="contact-page-title"
             title="CONTACT US"
             eyebrow="TRIMAX AUTO PARTS"
-            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product enquiries and support. Contact TriMax Auto Parts through phone, email, or WhatsApp, and we'll be happy to help!"
+            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product inquiries and support. Contact Trimax Auto Parts through phone, email, or WhatsApp, and we'll be happy to save you!"
           />
         </Container>
       </section>
@@ -62,7 +62,7 @@ function ContactUsPage() {
             titleId="contact-information-title"
             title="CONTACT INFORMATION"
             eyebrow="GET IN TOUCH"
-            description="Call, email, or visit TriMax Auto Parts."
+            description="Call, email, or visit Trimax Auto Parts."
           />
 
           <div className="contact-detail-list">
@@ -74,10 +74,10 @@ function ContactUsPage() {
 
           <div className="contact-whatsapp-panel">
             <div>
-              <h3>WhatsApp Enquiry</h3>
-              <p>Message us on WhatsApp for product and service enquiries.</p>
+              <h3>WhatsApp Inquiry</h3>
+              <p>Message us on WhatsApp for product and service inquiries.</p>
             </div>
-            <WhatsAppButton variant="inline" message="Hello, I would like to contact TriMax Auto Parts." />
+            <WhatsAppButton variant="inline" message="Hello, I would like to contact Trimax Auto Parts." />
           </div>
 
           <div className="contact-socials">
@@ -94,9 +94,9 @@ function ContactUsPage() {
         <section className="contact-form-panel" aria-labelledby="contact-form-title">
           <SectionHeading
             titleId="contact-form-title"
-            title="SEND AN ENQUIRY"
+            title="SEND AN INQUIRY"
             eyebrow="FORM PREVIEW"
-            description="Complete the fields below. Submission is not connected to a messaging service."
+            description="Complete the fields below."
           />
 
           <form
@@ -146,9 +146,9 @@ function ContactUsPage() {
             )}
 
             <button type="submit" className="button button-primary contact-submit">
-              Submit Enquiry <span aria-hidden="true">↗</span>
+              Submit Inquiry <span aria-hidden="true">↗</span>
             </button>
-            <p className="contact-form-disclaimer">This form currently validates fields only; it does not send or store your information.</p>
+
           </form>
         </section>
       </Container>
@@ -156,11 +156,11 @@ function ContactUsPage() {
       <Container className="contact-location-section">
         <section className="contact-location-map" aria-labelledby="contact-location-title">
           <div className="contact-location-map-heading">
-            <h2 id="contact-location-title">Visit TriMax Auto Parts</h2>
+            <h2 id="contact-location-title">Visit Trimax Auto Parts</h2>
             <p>{siteConfig.contact.address}</p>
           </div>
           <iframe
-            title={`Map showing TriMax Auto Parts at ${siteConfig.contact.address}`}
+            title={`Map showing Trimax Auto Parts at ${siteConfig.contact.address}`}
             src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.contact.address)}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

@@ -4,13 +4,14 @@ import logo from '../assets/trimax-logo-transparent.png'
 import Container from './Container'
 import SocialLinks from './SocialLinks'
 
-type ContactIconName = 'email' | 'phone' | 'address'
+type ContactIconName = 'email' | 'phone' | 'address' | 'hours'
 
 function ContactIcon({ name }: { name: ContactIconName }) {
   const paths = {
     email: <><rect x="3" y="5" width="18" height="14" rx="1" /><path d="m4 7 8 6 8-6" /></>,
     phone: <><path d="M7 3.5h10v17H7z" /><path d="M10 6h4M11 17.5h2" /></>,
     address: <><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2" /></>,
+    hours: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   }
 
   return (
@@ -35,7 +36,7 @@ function SiteFooter() {
       <Container className="footer-main">
         <div className="footer-brand">
           <Link className="footer-wordmark" to="/">
-            <img className="footer-logo" src={logo} alt="TriMax Auto Parts" />
+            <img className="footer-logo" src={logo} alt="Trimax Auto Parts" />
           </Link>
           <p>{siteConfig.companyDescription}</p>
         </div>
@@ -63,7 +64,7 @@ function SiteFooter() {
         </nav>
 
         <section className="footer-column" aria-labelledby="footer-contact-heading">
-          <h2 id="footer-contact-heading">Contact</h2>
+          <h2 id="footer-contact-heading">Contact Info</h2>
           <ul className="footer-details">
             <li>
               <a className="footer-contact-link" href={`mailto:${siteConfig.contact.email}`}>
@@ -90,11 +91,17 @@ function SiteFooter() {
                 <span>{siteConfig.contact.address}</span>
               </a>
             </li>
+            <li>
+              <span className="footer-contact-link">
+                <ContactIcon name="hours" />
+                <span>{siteConfig.contact.businessHours}</span>
+              </span>
+            </li>
           </ul>
         </section>
 
         <section className="footer-column" aria-labelledby="footer-social-heading">
-          <h2 id="footer-social-heading">Social</h2>
+          <h2 id="footer-social-heading">Social Media</h2>
           <SocialLinks
             className="footer-socials"
             linkClassName="footer-social-link"
@@ -106,7 +113,7 @@ function SiteFooter() {
 
       <Container className="footer-bottom">
         <p>© {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.</p>
-        <p>Wholesale three-wheeler spare parts</p>
+        <p>Your Direct Importer & Trusted Wholesale Partner For Three Wheel Spare Parts</p>
       </Container>
     </footer>
   )

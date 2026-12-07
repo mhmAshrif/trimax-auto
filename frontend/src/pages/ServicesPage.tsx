@@ -30,7 +30,7 @@ function ServicesPage() {
             titleId="services-page-title"
             title="WHOLESALE PARTS"
             eyebrow="TRIMAX AUTO PARTS"
-            description="Discover a wide selection of three-wheeler spare parts at TriMax Auto Parts, dedicated to wholesale supply. We focus on quality, variety, and dependable service to support your business needs. Partner with us for the parts your customers are looking for!"
+            description="Discover a wide selection of three-wheeler spare parts at Trimax Auto Parts, dedicated to wholesale supply. We focus on quality, variety, and dependable service to support your business needs. Partner with us for the parts your customers are looking for!"
           />
         </Container>
       </section>

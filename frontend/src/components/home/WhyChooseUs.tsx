@@ -25,9 +25,9 @@ function WhyChooseUs() {
     <section className="features-section" id="services" aria-labelledby="features-title">
       <Container>
         <SectionHeading
-          title="WHY CHOOSE TRIMAX AUTO PARTS?"
+          title="WHY WE CHOOSE TRIMAX AUTO PARTS?"
           titleId="features-title"
-          eyebrow="A CLEARER WAY TO ENQUIRE"
+          eyebrow="TRIMAX ADVANTAGES"
           description="A clear wholesale focus, with product information available through direct enquiry."
         />
         <div className="feature-grid">

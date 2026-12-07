@@ -4,14 +4,14 @@ export const contactPhoneNumbers = [
 ] as const
 
 export const siteConfig = {
-  companyName: 'TriMax Auto Parts',
-  companyDescription: 'Your Trusted Wholesale Partner for Genuine Three-Wheeler Spare Parts.',
+  companyName: 'Trimax Auto Parts',
+  companyDescription: 'Your Direct Importer & Trusted Wholesale Partner For Three Wheel Spare Parts',
   whatsappPhoneNumber: import.meta.env.VITE_WHATSAPP_PHONE || '94770474546',
   contact: {
     email: 'info@trimaxauto.lk',
     phone: contactPhoneNumbers.join(' / '),
-    address: 'NO.08, CINEMA HALL ROAD, KURUWITA, RATNAPURA, SRI LANKA',
-    businessHours: 'Contact us to confirm current business hours.',
+    address: 'No.08, Cinema Hall Road, Kuruwita, Ratnapura, Sri Lanka',
+    businessHours: 'Mon - Sat: 8:00 AM - 6:00 PM',
   },
   navigation: [
     { label: 'Home', href: '/' },

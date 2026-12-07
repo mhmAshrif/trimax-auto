@@ -70,7 +70,7 @@ function AdminLayout() {
 
       <aside className="admin-sidebar" aria-label="Admin sidebar">
         <div className="admin-sidebar-brand">
-          <img src={logo} alt="TriMax Auto Parts" />
+          <img src={logo} alt="Trimax Auto Parts" />
           <span className="admin-sidebar-monogram" aria-hidden="true">
             T
           </span>

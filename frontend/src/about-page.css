@@ -106,13 +106,9 @@
 
 .about-who-layout {
   display: grid;
-  grid-template-columns: 0.9fr 2fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
   align-items: center;
   gap: 32px;
-}
-
-.about-who-layout > .about-page-eyebrow {
-  align-self: start;
 }
 
 .about-who-layout .section-heading-title,
@@ -121,18 +117,24 @@
 }
 
 .about-section-copy {
-  max-width: 700px;
+  max-width: none;
   margin: 14px 0 0;
   color: var(--color-muted);
   font-size: 14px;
   line-height: 1.8;
 }
 
-.about-monogram {
-  color: var(--color-border);
-  font-family: var(--font-display);
-  font-size: 54px;
-  font-weight: 700;
+.about-who-image {
+  width: 100%;
+  margin: 0;
+  justify-self: end;
+}
+
+.about-who-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
 }
 
 .about-purpose-section {
@@ -286,12 +288,8 @@
   }
 
   .about-who-layout {
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.5fr);
     gap: 24px;
-  }
-
-  .about-monogram {
-    display: none;
   }
 
   .about-values-grid {
@@ -328,6 +326,10 @@
   .about-who-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
+  }
+
+  .about-who-image {
+    justify-self: center;
   }
 
   .about-who-layout .section-heading-title,

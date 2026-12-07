@@ -16,13 +16,11 @@ function SiteHeader() {
         <Link
           className="wordmark"
           to="/"
-          aria-label="TriMax Auto Parts home"
+          aria-label="Trimax Auto Parts home"
         >
           <span className="header-brand">
-            <img className="wordmark-logo" src={logo} alt="TriMax Auto Parts" />
-            <span className="header-tagline">
-              YOUR DIRECT IMPORTER &amp; TRUSTED WHOLESALE PARTNER FOR THREE WHEEL SPARE PARTS
-            </span>
+            <img className="wordmark-logo" src={logo} alt="Trimax Auto Parts" />
+
           </span>
         </Link>
 
