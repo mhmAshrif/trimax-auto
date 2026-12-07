@@ -11,6 +11,7 @@ function SiteLayout() {
     let targetScrollY = window.scrollY
     let animationFrame = 0
     let lastTouchY: number | null = null
+    let scrollEase = 0.1
 
     const stopAnimation = () => {
       if (animationFrame) {
@@ -50,7 +51,7 @@ function SiteLayout() {
       }
 
       window.scrollTo({
-        top: currentScrollY + distance * 0.1,
+        top: currentScrollY + distance * scrollEase,
         behavior: 'instant',
       })
       animationFrame = requestAnimationFrame(animateScroll)
@@ -59,6 +60,7 @@ function SiteLayout() {
     const handleTouchStart = (event: TouchEvent) => {
       stopAnimation()
       lastTouchY = event.touches.length === 1 ? event.touches[0].clientY : null
+      scrollEase = 0.18
     }
 
     const resetTouch = () => {
@@ -82,7 +84,7 @@ function SiteLayout() {
       if (deltaY === 0 || hasScrollableAncestor(event.target, deltaY)) return
 
       const maxScrollY = document.documentElement.scrollHeight - window.innerHeight
-      const nextTarget = Math.max(0, Math.min(maxScrollY, targetScrollY + deltaY * 0.65))
+      const nextTarget = Math.max(0, Math.min(maxScrollY, targetScrollY + deltaY * 0.82))
       if (nextTarget === targetScrollY) return
 
       event.preventDefault()
@@ -104,6 +106,7 @@ function SiteLayout() {
         return
       }
 
+      scrollEase = 0.1
       const deltaY = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE
         ? 16
         : event.deltaMode === WheelEvent.DOM_DELTA_PAGE

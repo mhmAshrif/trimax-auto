@@ -799,6 +799,33 @@
 
   .feature-card {
     min-height: 190px;
+    width: 94%;
+  }
+
+  .feature-card:nth-child(odd) {
+    margin-right: auto;
+  }
+
+  .feature-card:nth-child(even) {
+    margin-left: auto;
+  }
+
+  .feature-grid--reveal .feature-card:nth-child(odd) {
+    transform: translateX(-24px);
+  }
+
+  .feature-grid--reveal .feature-card:nth-child(even) {
+    transform: translateX(24px);
+  }
+
+  .feature-grid--reveal .feature-card {
+    opacity: 0;
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .feature-grid--reveal .feature-card.is-revealed {
+    opacity: 1;
+    transform: translateX(0);
   }
 
   .about-section {

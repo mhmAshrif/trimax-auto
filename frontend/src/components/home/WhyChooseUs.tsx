@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { homeFeatures } from '../../data/homeFeatures'
 import Container from '../Container'
 import SectionHeading from '../SectionHeading'
@@ -21,6 +22,31 @@ export function FeatureIcon({ icon }: { icon: HomeFeature['icon'] }) {
 }
 
 function WhyChooseUs() {
+  const featureGridRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const featureGrid = featureGridRef.current
+    if (
+      !featureGrid ||
+      !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return
+
+    const cards = Array.from(featureGrid.querySelectorAll<HTMLElement>('.feature-card'))
+    featureGrid.classList.add('feature-grid--reveal')
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('is-revealed')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.2 })
+
+    cards.forEach((card) => observer.observe(card))
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <section className="features-section" id="services" aria-labelledby="features-title">
       <Container>
@@ -30,7 +56,7 @@ function WhyChooseUs() {
           eyebrow="TRIMAX ADVANTAGES"
           description="A clear wholesale focus, with product information available through direct enquiry."
         />
-        <div className="feature-grid">
+        <div className="feature-grid" ref={featureGridRef}>
           {homeFeatures.map((feature, index) => (
             <article className="feature-card" key={feature.id}>
               <div className="feature-icon"><FeatureIcon icon={feature.icon} /></div>
