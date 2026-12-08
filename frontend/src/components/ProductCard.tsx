@@ -29,10 +29,7 @@ function ProductCard({ product }: ProductCardProps) {
           <Link className="button button-primary w-full" to={`/products/${product.id}`}>
             View Details
           </Link>
-          <WhatsAppButton
-            variant="inline"
-            message={`Enquiry: ${product.name}${product.partNumber ? ` (Part No: ${product.partNumber})` : ''}`}
-          />
+          <WhatsAppButton variant="inline" />
         </div>
       </div>
     </article>

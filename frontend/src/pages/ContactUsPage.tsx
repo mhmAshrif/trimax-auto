@@ -51,7 +51,7 @@ function ContactUsPage() {
             titleId="contact-page-title"
             title="CONTACT US"
             eyebrow="TRIMAX AUTO PARTS"
-            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product inquiries and support. Contact Trimax Auto Parts through phone, email, or WhatsApp, and we'll be happy to save you!"
+            description="Have questions about our three-wheeler spare parts? Our team is available 24/7 to assist you with product inquiries and support. Contact Trimax Auto Parts through phone, email, or WhatsApp, and we'll be happy to serve you!"
           />
         </Container>
       </section>
@@ -77,7 +77,7 @@ function ContactUsPage() {
               <h3>WhatsApp Inquiry</h3>
               <p>Message us on WhatsApp for product and service inquiries.</p>
             </div>
-            <WhatsAppButton variant="inline" message="Hello, I would like to contact Trimax Auto Parts." />
+            <WhatsAppButton variant="inline" />
           </div>
 
           <div className="contact-socials">

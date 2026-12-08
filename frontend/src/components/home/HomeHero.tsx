@@ -1,4 +1,4 @@
-import heroImage from '../../assets/Rainy Tuk-Tuk Night Drive (0.5x)-1.gif'
+import heroImage from '../../assets/Gemini_Generated_Image_ta2olkta2olkta2o.jpeg'
 import Container from '../Container'
 import PrimaryButton from '../PrimaryButton'
 import SecondaryButton from '../SecondaryButton'

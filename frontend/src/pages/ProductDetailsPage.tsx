@@ -116,8 +116,6 @@ function ProductDetailsPage() {
     return <ProductNotFound message="This product is no longer available." />
   }
 
-  const enquiryMessage = `Enquiry about ${product.name}${product.partNumber ? `, part number ${product.partNumber}` : ''}`
-
   return (
     <div className="product-details-page">
       <section className="product-details-heading">
@@ -193,7 +191,7 @@ function ProductDetailsPage() {
             </div>
 
             <div className="product-details-actions">
-              <WhatsAppButton variant="inline" message={enquiryMessage} />
+              <WhatsAppButton variant="inline" />
               <SecondaryButton href="/products">Back to Products</SecondaryButton>
             </div>
           </section>

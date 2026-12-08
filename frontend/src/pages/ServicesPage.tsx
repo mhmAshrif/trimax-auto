@@ -71,7 +71,7 @@ function ServicesPage() {
             <p>Contact us to discuss a wholesale three-wheeler parts enquiry.</p>
           </div>
           <div className="services-contact-actions">
-            <WhatsAppButton variant="inline" message="Hello, I would like to enquire about wholesale three-wheeler spare parts." />
+            <WhatsAppButton variant="inline" />
             <SecondaryButton href="/#contact">Contact Us <span aria-hidden="true">↗</span></SecondaryButton>
           </div>
         </Container>
