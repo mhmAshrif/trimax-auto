@@ -7,10 +7,10 @@ export type HomepageStat = {
 }
 
 export const homepageStats: HomepageStat[] = [
-  { id: 'experience', target: 16, suffix: '+', label: 'Years Experience' },
   { id: 'parts', target: 2500, suffix: '+', useGrouping: true, label: 'Parts Available' },
-  { id: 'team', target: 10, suffix: '+', label: 'Team Members' },
-  { id: 'established', target: 2010, label: 'Established' },
+  { id: 'team', target: 20, suffix: '+', label: 'Team Members' },
+  { id: 'brands', target: 4, suffix: '+', label: 'Main Brands' },
+  { id: 'established', target: 2026, label: 'Established' },
 ]
 
 export const homepageStatsDisclaimer = ''

@@ -7,6 +7,8 @@ import AdminLoginPage from './pages/AdminLoginPage'
 import AdminProductsPage from './pages/AdminProductsPage'
 import AdminBrandsPage from './pages/AdminBrandsPage'
 import AdminCategoriesPage from './pages/AdminCategoriesPage'
+import AdminHomepageHeroMediaPage from './pages/AdminHomepageHeroMediaPage'
+import AdminSocialLinksPage from './pages/AdminSocialLinksPage'
 import BrandsPage from './pages/BrandsPage'
 import ContactUsPage from './pages/ContactUsPage'
 import HomePage from './pages/HomePage'
@@ -20,6 +22,8 @@ import './admin-auth.css'
 import './admin-brands.css'
 import './admin-categories.css'
 import './admin-dashboard.css'
+import './admin-homepage-hero.css'
+import './admin-social-links.css'
 import './admin-layout.css'
 import './admin-products.css'
 import './admin-product-images.css'
@@ -58,6 +62,8 @@ function App() {
               <Route path="products" element={<AdminProductsPage />} />
               <Route path="brands" element={<AdminBrandsPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />
+              <Route path="homepage-hero" element={<AdminHomepageHeroMediaPage />} />
+              <Route path="social-links" element={<AdminSocialLinksPage />} />
               <Route path="*" element={<Navigate to="/admin" replace />} />
             </Route>
           </Route>

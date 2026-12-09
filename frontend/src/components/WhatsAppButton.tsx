@@ -6,13 +6,15 @@ type WhatsAppButtonProps = {
 
 function WhatsAppButton({ variant = 'floating' }: WhatsAppButtonProps) {
   const phoneNumber = siteConfig.whatsappPhoneNumber.replace(/\D/g, '')
-  const inquiryMessage = `Thank you for contacting Trimax Auto Parts (Pvt) Ltd.
+  const inquiryMessage = `👋 Hello Trimax Auto Parts (Pvt) Ltd Team,
 
-Welcome! We appreciate your interest in our products and services.
+I am interested in your wholesale range of three-wheeler spare parts available in Sri Lanka. 🛺
 
-Please let us know how we can assist you with your three-wheeler spare parts requirements. Our team will be happy to assist you.
+📦 I would appreciate it if you could share your product range, brand availability, and wholesale pricing details.
 
-Trimax Auto Parts – Your Direct Importer & Trusted Wholesale Partner For Three Wheel Spare Parts`
+🤝 Looking forward to doing business with you.
+
+Thank you!`
   const query = `?text=${encodeURIComponent(inquiryMessage)}`
 
   return (

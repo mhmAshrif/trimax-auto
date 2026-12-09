@@ -4,14 +4,23 @@ namespace Tests\Feature;
 
 use App\Models\Brand;
 use App\Models\Category;
+use App\Mail\CustomerEnquiryReceived;
 use App\Models\CustomerEnquiry;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class PublicCustomerEnquiriesApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['mail.default' => 'smtp']);
+        Mail::fake();
+    }
 
     public function test_visitors_can_submit_an_enquiry_with_a_product(): void
     {
@@ -21,6 +30,7 @@ class PublicCustomerEnquiriesApiTest extends TestCase
             'name' => 'Alex Visitor',
             'email' => 'alex@example.com',
             'phone' => '+1 555 123 4567',
+            'subject' => 'Part availability',
             'message' => 'Please contact me about this part.',
             'product_id' => $product->id,
         ])
@@ -34,9 +44,16 @@ class PublicCustomerEnquiriesApiTest extends TestCase
             'name' => 'Alex Visitor',
             'email' => 'alex@example.com',
             'phone' => '+1 555 123 4567',
+            'subject' => 'Part availability',
             'message' => 'Please contact me about this part.',
             'status' => 'pending',
         ]);
+
+        Mail::assertSent(CustomerEnquiryReceived::class, function (CustomerEnquiryReceived $mail): bool {
+            return $mail->hasTo('info@trimaxauto.lk')
+                && $mail->hasReplyTo('alex@example.com')
+                && $mail->enquiry->subject === 'Part availability';
+        });
     }
 
     public function test_product_id_is_optional(): void
@@ -67,11 +84,33 @@ class PublicCustomerEnquiriesApiTest extends TestCase
             'name' => str_repeat('N', 256),
             'email' => 'not-an-email',
             'phone' => str_repeat('1', 33),
+            'subject' => str_repeat('S', 256),
             'message' => str_repeat('M', 5001),
             'product_id' => 'not-an-id',
         ])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['name', 'email', 'phone', 'message', 'product_id']);
+            ->assertJsonValidationErrors(['name', 'email', 'phone', 'subject', 'message', 'product_id']);
+    }
+
+    public function test_inquiry_is_not_reported_as_sent_when_mailer_only_logs_messages(): void
+    {
+        config(['mail.default' => 'log']);
+
+        $this->postJson('/api/v1/customer-enquiries', [
+            'name' => 'Alex Visitor',
+            'email' => 'alex@example.com',
+            'phone' => '5551234567',
+            'subject' => 'Part availability',
+            'message' => 'Please contact me.',
+        ])
+            ->assertStatus(503)
+            ->assertJsonPath(
+                'message',
+                'Email delivery is not configured. Configure an SMTP mailer before accepting inquiries.',
+            );
+
+        $this->assertDatabaseCount('customer_enquiries', 0);
+        Mail::assertNothingSent();
     }
 
     public function test_product_id_must_reference_an_active_product(): void

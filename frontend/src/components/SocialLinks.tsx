@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import { fetchPublicSocialLinks, type SocialPlatform } from '../services/socialLinks'
+
 type SocialLinkItem = {
   label: string
   url: string
@@ -54,9 +57,41 @@ function SocialIcon({ label }: { label: string }) {
 }
 
 function SocialLinks({ items, className = '', linkClassName = '', placeholderClassName = '' }: SocialLinksProps) {
+  const [displayItems, setDisplayItems] = useState(items)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const platformLabels: Record<SocialPlatform, string> = {
+      facebook: 'Facebook',
+      instagram: 'Instagram',
+      linkedin: 'LinkedIn',
+      tiktok: 'TikTok',
+    }
+
+    void fetchPublicSocialLinks(controller.signal)
+      .then((links) => {
+        const urlsByLabel = new Map(
+          links.map((link) => [platformLabels[link.platform], link.url]),
+        )
+        setDisplayItems(
+          items.map((item) => ({
+            ...item,
+            url: urlsByLabel.get(item.label) ?? item.url,
+          })),
+        )
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          console.error('Could not load social media links.', error)
+        }
+      })
+
+    return () => controller.abort()
+  }, [items])
+
   return (
     <div className={className}>
-      {items.map((item) => item.url ? (
+      {displayItems.map((item) => item.url ? (
         <a
           className={`social-link-content ${linkClassName}`.trim()}
           href={item.url}

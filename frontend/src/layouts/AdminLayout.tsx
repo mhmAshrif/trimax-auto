@@ -8,6 +8,8 @@ const navigationItems = [
   { label: 'Products', to: '/admin/products', mark: 'P' },
   { label: 'Brands', to: '/admin/brands', mark: 'B' },
   { label: 'Categories', to: '/admin/categories', mark: 'C' },
+  { label: 'Homepage hero', to: '/admin/homepage-hero', mark: 'H' },
+  { label: 'Social media', to: '/admin/social-links', mark: 'S' },
 ]
 
 const pageTitles: Record<string, string> = {
@@ -15,6 +17,8 @@ const pageTitles: Record<string, string> = {
   '/admin/products': 'Products',
   '/admin/brands': 'Brands',
   '/admin/categories': 'Categories',
+  '/admin/homepage-hero': 'Homepage hero',
+  '/admin/social-links': 'Social media links',
 }
 
 function AdminLayout() {

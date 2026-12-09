@@ -1,17 +1,56 @@
+import { useEffect, useState } from 'react'
 import heroImage from '../../assets/Gemini_Generated_Image_ta2olkta2olkta2o.jpeg'
 import Container from '../Container'
 import PrimaryButton from '../PrimaryButton'
 import SecondaryButton from '../SecondaryButton'
+import { apiAssetUrl } from '../../services/api'
+import { fetchHomepageHeroMedia, type HomepageHeroMedia } from '../../services/homepageHeroMedia'
 
 function HomeHero() {
+  const [media, setMedia] = useState<HomepageHeroMedia | null>(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    void fetchHomepageHeroMedia(controller.signal)
+      .then((media) => {
+        if (media) {
+          setMedia(media)
+        }
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) {
+          console.error('The homepage hero image could not be loaded.', error)
+        }
+      })
+
+    return () => controller.abort()
+  }, [])
+
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
       <figure className="home-hero-visual">
-        <img
-          src={heroImage}
-          alt=""
-          aria-hidden="true"
-        />
+        {media?.media_type.startsWith('video/') ? (
+          <video
+            src={apiAssetUrl(media.path)}
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label={media.alt_text || 'Homepage hero video'}
+            onError={() => setMedia(null)}
+          />
+        ) : (
+          <img
+            src={media ? apiAssetUrl(media.path) : heroImage}
+            alt={media?.alt_text ?? ''}
+            onError={() => {
+              if (media) {
+                setMedia(null)
+              }
+            }}
+          />
+        )}
       </figure>
       <Container className="home-hero-grid">
         <div className="home-hero-copy">

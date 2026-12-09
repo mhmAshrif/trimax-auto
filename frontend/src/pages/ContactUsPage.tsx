@@ -5,6 +5,8 @@ import SectionHeading from '../components/SectionHeading'
 import WhatsAppButton from '../components/WhatsAppButton'
 import SocialLinks from '../components/SocialLinks'
 import { siteConfig } from '../config/site'
+import { ApiRequestError } from '../services/api'
+import { submitCustomerEnquiry } from '../services/customerEnquiries'
 
 const contactIcons: Record<'phone' | 'email' | 'address' | 'hours', ReactNode> = {
   phone: <><path d="M7 3.5h10v17H7z" /><path d="M10 6h4M11 17.5h2" /></>,
@@ -15,11 +17,16 @@ const contactIcons: Record<'phone' | 'email' | 'address' | 'hours', ReactNode> =
 
 function ContactUsPage() {
   const [feedback, setFeedback] = useState<{ type: 'error' | 'notice'; message: string } | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (isSubmitting) {
+      return
+    }
 
-    const formData = new FormData(event.currentTarget)
+    const form = event.currentTarget
+    const formData = new FormData(form)
     const phone = String(formData.get('phone') ?? '')
     const phoneDigits = phone.replace(/\D/g, '')
     const hasInvalidPhoneCharacters = /[^+\d\s().-]/.test(phone)
@@ -29,10 +36,33 @@ function ContactUsPage() {
       return
     }
 
-    setFeedback({
-      type: 'notice',
-      message: 'Message submission is not connected yet. No message was sent. Please use the contact details or WhatsApp inquiry instead.',
-    })
+    setIsSubmitting(true)
+    setFeedback(null)
+
+    try {
+      await submitCustomerEnquiry({
+        name: String(formData.get('name') ?? '').trim(),
+        email: String(formData.get('email') ?? '').trim(),
+        phone: phone.trim(),
+        subject: String(formData.get('subject') ?? '').trim(),
+        message: String(formData.get('message') ?? '').trim(),
+      })
+      form.reset()
+      setFeedback({ type: 'notice', message: 'Thank you. Your inquiry has been sent.' })
+    } catch (error) {
+      const detail =
+        error instanceof ApiRequestError
+          ? Object.values(error.errors).flat().join(' ') || error.message
+          : error instanceof Error
+            ? error.message
+            : 'Please try again.'
+      setFeedback({
+        type: 'error',
+        message: `Your inquiry could not be sent. ${detail}`,
+      })
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -95,8 +125,8 @@ function ContactUsPage() {
           <SectionHeading
             titleId="contact-form-title"
             title="SEND AN INQUIRY"
-            eyebrow="FORM PREVIEW"
-            description="Complete the fields below."
+            eyebrow="CONTACT FORM"
+            description="Complete the fields below and we’ll send your inquiry to our team."
           />
 
           <form
@@ -145,8 +175,8 @@ function ContactUsPage() {
               </p>
             )}
 
-            <button type="submit" className="button button-primary contact-submit">
-              Submit Inquiry <span aria-hidden="true">↗</span>
+            <button type="submit" className="button button-primary contact-submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending…' : 'Submit Inquiry'} <span aria-hidden="true">↗</span>
             </button>
 
           </form>
