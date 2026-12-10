@@ -1,0 +1,281 @@
+.admin-customer-enquiries-page {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+}
+
+.admin-customer-enquiries-heading {
+  margin-bottom: 25px;
+}
+
+.admin-customer-enquiries-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 4vw, 36px);
+  font-weight: 600;
+}
+
+.admin-customer-enquiries-heading > div > p:last-child {
+  margin: 10px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-customer-enquiries-toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.admin-customer-enquiries-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.admin-customer-enquiries-filter select {
+  min-height: 40px;
+  padding: 0 30px 0 11px;
+  border: 1px solid var(--color-border);
+  background: #0c111b;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.admin-customer-enquiries-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: rgb(12 17 27 / 96%);
+}
+
+.admin-customer-enquiries-summary {
+  min-height: 48px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 11px;
+}
+
+.admin-customer-enquiry {
+  padding: 19px;
+  border-bottom: 1px solid rgb(40 50 68 / 72%);
+}
+
+.admin-customer-enquiry:last-child {
+  border-bottom: 0;
+}
+
+.admin-customer-enquiry-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-customer-enquiry-heading h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-customer-enquiry-heading time {
+  margin-top: 5px;
+  display: block;
+  color: #8792a5;
+  font-size: 10px;
+}
+
+.admin-customer-enquiry-status {
+  display: grid;
+  gap: 5px;
+  color: var(--color-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.admin-customer-enquiry-status select {
+  min-height: 32px;
+  padding: 0 27px 0 9px;
+  border: 1px solid var(--color-border);
+  background: #0a0e17;
+  color: var(--color-text);
+  font: inherit;
+  text-transform: none;
+}
+
+.admin-customer-enquiry-status.is-pending select {
+  border-color: rgb(244 183 85 / 40%);
+  color: #f4c46f;
+}
+
+.admin-customer-enquiry-status.is-contacted select {
+  border-color: rgb(86 164 255 / 38%);
+  color: #80baff;
+}
+
+.admin-customer-enquiry-status.is-completed select {
+  border-color: rgb(85 214 158 / 38%);
+  color: #72d9ad;
+}
+
+.admin-customer-enquiry-status select:disabled {
+  opacity: 0.65;
+}
+
+.admin-customer-enquiry-contact {
+  margin-top: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: #a7b1c2;
+  font-size: 11px;
+}
+
+.admin-customer-enquiry h4 {
+  margin: 14px 0 0;
+  color: #d3dae5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-customer-enquiry-product {
+  margin: 10px 0 0;
+  color: #8792a5;
+  font-size: 10px;
+}
+
+.admin-customer-enquiry-product strong {
+  color: #a7c7ff;
+  font-weight: 500;
+}
+
+.admin-customer-enquiry-message {
+  margin: 13px 0 0;
+  color: #c0c8d6;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-customer-enquiries-pagination {
+  min-height: 58px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.admin-customer-enquiries-pagination > div {
+  display: flex;
+  gap: 7px;
+}
+
+.admin-customer-enquiries-pagination button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  background: #0a0e17;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-customer-enquiries-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.admin-customer-enquiries-loading,
+.admin-customer-enquiries-error {
+  padding: 26px;
+  border: 1px solid var(--color-border);
+  background: rgb(12 17 27 / 96%);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.admin-customer-enquiries-error {
+  border-color: rgb(250 111 121 / 32%);
+  background: rgb(250 111 121 / 5%);
+}
+
+.admin-customer-enquiries-error h2 {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.admin-customer-enquiries-error p {
+  margin: 10px 0 18px;
+  line-height: 1.6;
+}
+
+.admin-customer-enquiries-action-error {
+  padding: 11px 13px;
+  border: 1px solid rgb(250 111 121 / 32%);
+  background: rgb(250 111 121 / 5%);
+  color: #ffb0b5;
+  font-size: 11px;
+}
+
+.admin-dashboard-recent-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.admin-dashboard-all-link {
+  padding: 7px 9px;
+  border: 1px solid rgb(23 107 255 / 35%);
+  color: #a7c7ff;
+  font-size: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.admin-dashboard-all-link:hover {
+  background: rgb(23 107 255 / 10%);
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .admin-customer-enquiries-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-customer-enquiries-filter {
+    justify-content: space-between;
+  }
+
+  .admin-customer-enquiries-filter select {
+    flex: 1;
+  }
+
+  .admin-customer-enquiry {
+    padding: 15px;
+  }
+
+  .admin-customer-enquiry-heading {
+    align-items: flex-start;
+  }
+
+  .admin-dashboard-recent-actions {
+    align-items: flex-end;
+    flex-direction: column;
+  }
+}

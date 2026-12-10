@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AdminAuthProvider } from './auth/AdminAuthProvider'
 import AboutUsPage from './pages/AboutUsPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
+import AdminCustomerEnquiriesPage from './pages/AdminCustomerEnquiriesPage'
 import AdminLoginPage from './pages/AdminLoginPage'
 import AdminProductsPage from './pages/AdminProductsPage'
 import AdminBrandsPage from './pages/AdminBrandsPage'
@@ -22,6 +23,7 @@ import './admin-auth.css'
 import './admin-brands.css'
 import './admin-categories.css'
 import './admin-dashboard.css'
+import './admin-customer-enquiries.css'
 import './admin-homepage-hero.css'
 import './admin-social-links.css'
 import './admin-layout.css'
@@ -59,6 +61,7 @@ function App() {
                 element={<AdminDashboardPage />}
               />
               <Route path="dashboard" element={<Navigate to="/admin" replace />} />
+              <Route path="inquiries" element={<AdminCustomerEnquiriesPage />} />
               <Route path="products" element={<AdminProductsPage />} />
               <Route path="brands" element={<AdminBrandsPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />

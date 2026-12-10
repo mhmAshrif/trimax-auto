@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Brand;
 use App\Models\Category;
-use App\Mail\CustomerEnquiryReceived;
 use App\Models\CustomerEnquiry;
 use App\Models\Product;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -49,11 +48,7 @@ class PublicCustomerEnquiriesApiTest extends TestCase
             'status' => 'pending',
         ]);
 
-        Mail::assertSent(CustomerEnquiryReceived::class, function (CustomerEnquiryReceived $mail): bool {
-            return $mail->hasTo('info@trimaxauto.lk')
-                && $mail->hasReplyTo('alex@example.com')
-                && $mail->enquiry->subject === 'Part availability';
-        });
+        Mail::assertNothingSent();
     }
 
     public function test_product_id_is_optional(): void
@@ -92,7 +87,7 @@ class PublicCustomerEnquiriesApiTest extends TestCase
             ->assertJsonValidationErrors(['name', 'email', 'phone', 'subject', 'message', 'product_id']);
     }
 
-    public function test_inquiry_is_not_reported_as_sent_when_mailer_only_logs_messages(): void
+    public function test_inquiry_is_saved_without_email_delivery_when_mailer_only_logs_messages(): void
     {
         config(['mail.default' => 'log']);
 
@@ -103,13 +98,14 @@ class PublicCustomerEnquiriesApiTest extends TestCase
             'subject' => 'Part availability',
             'message' => 'Please contact me.',
         ])
-            ->assertStatus(503)
-            ->assertJsonPath(
-                'message',
-                'Email delivery is not configured. Configure an SMTP mailer before accepting inquiries.',
-            );
+            ->assertCreated()
+            ->assertJsonPath('data.status', 'pending');
 
-        $this->assertDatabaseCount('customer_enquiries', 0);
+        $this->assertDatabaseHas('customer_enquiries', [
+            'email' => 'alex@example.com',
+            'subject' => 'Part availability',
+            'status' => 'pending',
+        ]);
         Mail::assertNothingSent();
     }
 
@@ -185,7 +181,7 @@ class PublicCustomerEnquiriesApiTest extends TestCase
     }
 
     /**
-     * @param array<string, mixed> $attributes
+     * @param  array<string, mixed>  $attributes
      */
     private function createProduct(array $attributes = []): Product
     {

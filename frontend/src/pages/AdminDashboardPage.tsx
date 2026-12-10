@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useAdminAuth } from '../auth/useAdminAuth'
 import {
   fetchAdminDashboardData,
@@ -132,7 +132,12 @@ function RecentEnquiries({ enquiries }: { enquiries: AdminDashboardEnquiry[] }) 
           <p className="admin-page-eyebrow">LATEST ACTIVITY</p>
           <h2 id="admin-recent-enquiries">Recent customer enquiries</h2>
         </div>
-        <span className="admin-recent-count">{enquiries.length} shown</span>
+        <div className="admin-dashboard-recent-actions">
+          <span className="admin-recent-count">{enquiries.length} shown</span>
+          <Link className="admin-dashboard-all-link" to="/admin/inquiries">
+            View all inquiries
+          </Link>
+        </div>
       </div>
 
       {enquiries.length === 0 ? (

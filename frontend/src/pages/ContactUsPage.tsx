@@ -48,7 +48,7 @@ function ContactUsPage() {
         message: String(formData.get('message') ?? '').trim(),
       })
       form.reset()
-      setFeedback({ type: 'notice', message: 'Thank you. Your inquiry has been sent.' })
+      setFeedback({ type: 'notice', message: 'Thank you. Your inquiry has been saved for our team to review.' })
     } catch (error) {
       const detail =
         error instanceof ApiRequestError
@@ -58,7 +58,7 @@ function ContactUsPage() {
             : 'Please try again.'
       setFeedback({
         type: 'error',
-        message: `Your inquiry could not be sent. ${detail}`,
+        message: `Your inquiry could not be submitted. ${detail}`,
       })
     } finally {
       setIsSubmitting(false)
@@ -126,7 +126,7 @@ function ContactUsPage() {
             titleId="contact-form-title"
             title="SEND AN INQUIRY"
             eyebrow="CONTACT FORM"
-            description="Complete the fields below and we’ll send your inquiry to our team."
+            description="Complete the fields below and your inquiry will be saved for our team to review."
           />
 
           <form
@@ -176,7 +176,7 @@ function ContactUsPage() {
             )}
 
             <button type="submit" className="button button-primary contact-submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sending…' : 'Submit Inquiry'} <span aria-hidden="true">↗</span>
+              {isSubmitting ? 'Submitting…' : 'Submit Inquiry'} <span aria-hidden="true">↗</span>
             </button>
 
           </form>

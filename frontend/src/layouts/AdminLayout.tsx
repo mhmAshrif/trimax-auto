@@ -5,6 +5,7 @@ import { useAdminAuth } from '../auth/useAdminAuth'
 
 const navigationItems = [
   { label: 'Dashboard', to: '/admin', mark: 'D' },
+  { label: 'Inquiries', to: '/admin/inquiries', mark: 'I' },
   { label: 'Products', to: '/admin/products', mark: 'P' },
   { label: 'Brands', to: '/admin/brands', mark: 'B' },
   { label: 'Categories', to: '/admin/categories', mark: 'C' },
@@ -14,6 +15,7 @@ const navigationItems = [
 
 const pageTitles: Record<string, string> = {
   '/admin': 'Dashboard',
+  '/admin/inquiries': 'Customer inquiries',
   '/admin/products': 'Products',
   '/admin/brands': 'Brands',
   '/admin/categories': 'Categories',
