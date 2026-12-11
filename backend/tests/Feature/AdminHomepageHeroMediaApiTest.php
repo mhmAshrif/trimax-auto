@@ -18,9 +18,13 @@ class AdminHomepageHeroMediaApiTest extends TestCase
         Storage::fake('public');
         $token = $this->createAdminToken();
 
-        $this->getJson('/api/v1/homepage-hero-media')
+        $emptyMediaResponse = $this->getJson('/api/v1/homepage-hero-media')
             ->assertOk()
             ->assertJsonPath('data', null);
+        $this->assertStringContainsString(
+            'no-store',
+            $emptyMediaResponse->headers->get('Cache-Control') ?? '',
+        );
 
         $created = $this->withToken($token)
             ->post('/api/v1/admin/homepage-hero-media', [
@@ -35,10 +39,14 @@ class AdminHomepageHeroMediaApiTest extends TestCase
         $oldPath = $created->json('data.path');
         $this->assertTrue(Storage::disk('public')->exists($oldPath));
 
-        $this->getJson('/api/v1/homepage-hero-media')
+        $publicMediaResponse = $this->getJson('/api/v1/homepage-hero-media')
             ->assertOk()
             ->assertJsonPath('data.id', $mediaId)
             ->assertJsonPath('data.alt_text', 'Original hero image');
+        $this->assertStringContainsString(
+            'no-store',
+            $publicMediaResponse->headers->get('Cache-Control') ?? '',
+        );
 
         $this->withToken($token)
             ->post('/api/v1/admin/homepage-hero-media/'.$mediaId, [
@@ -53,6 +61,15 @@ class AdminHomepageHeroMediaApiTest extends TestCase
         $updatedPath = HomepageHeroMedia::query()->findOrFail($mediaId)->path;
         $this->assertFalse(Storage::disk('public')->exists($oldPath));
         $this->assertTrue(Storage::disk('public')->exists($updatedPath));
+
+        $refreshedMediaResponse = $this->getJson('/api/v1/homepage-hero-media')
+            ->assertOk()
+            ->assertJsonPath('data.path', $updatedPath)
+            ->assertJsonPath('data.alt_text', 'Replacement hero image');
+        $this->assertStringContainsString(
+            'no-store',
+            $refreshedMediaResponse->headers->get('Cache-Control') ?? '',
+        );
 
         $this->withToken($token)
             ->patchJson('/api/v1/admin/homepage-hero-media/'.$mediaId, [

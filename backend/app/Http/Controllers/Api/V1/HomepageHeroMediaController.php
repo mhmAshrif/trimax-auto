@@ -21,12 +21,12 @@ class HomepageHeroMediaController extends Controller
 {
     private const SLOT = 'homepage_hero';
 
-    public function publicShow(): HomepageHeroMediaResource|JsonResponse
+    public function publicShow(): JsonResponse
     {
         return $this->mediaResponse();
     }
 
-    public function index(): HomepageHeroMediaResource|JsonResponse
+    public function index(): JsonResponse
     {
         return $this->mediaResponse();
     }
@@ -165,13 +165,17 @@ class HomepageHeroMediaController extends Controller
             ->first();
     }
 
-    private function mediaResponse(): HomepageHeroMediaResource|JsonResponse
+    private function mediaResponse(): JsonResponse
     {
         $media = $this->currentMedia();
 
-        return $media
-            ? new HomepageHeroMediaResource($media)
+        $response = $media
+            ? (new HomepageHeroMediaResource($media))->response()
             : response()->json(['data' => null]);
+
+        return $response
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     }
 
     /**

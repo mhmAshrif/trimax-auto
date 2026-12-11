@@ -14,6 +14,15 @@ class AdminCategoriesApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The one-time category seed migration runs in every test database.
+        // Clear it so these API tests start with an isolated category table.
+        Category::query()->delete();
+    }
+
     public function test_admin_can_create_a_category_with_product_count(): void
     {
         $this->withToken($this->createAdminToken())

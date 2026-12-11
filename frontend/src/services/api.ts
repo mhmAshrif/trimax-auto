@@ -1,6 +1,16 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api'
-).replace(/\/+$/, '')
+function getApiBaseUrl(): string {
+  const apiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim()
+
+  if (!apiBaseUrl) {
+    throw new Error(
+      'VITE_API_BASE_URL is not configured. Set it to the confirmed backend base URL ending in /api.',
+    )
+  }
+
+  return apiBaseUrl.replace(/\/+$/, '')
+}
+
+const API_BASE_URL = getApiBaseUrl()
 const STORAGE_BASE_URL = (
   import.meta.env.VITE_STORAGE_BASE_URL ??
   API_BASE_URL.replace(/\/api\/?$/, '/storage')
@@ -114,6 +124,7 @@ export async function apiRequest<T>(
   const { token, headers: requestHeaders, ...init } = options
   const headers = new Headers(requestHeaders)
   headers.set('Accept', 'application/json')
+  const isHomepageHeroRequest = path.replace(/^\/+/, '') === 'v1/homepage-hero-media'
 
   if (token) {
     headers.set('Authorization', `Bearer ${token}`)
@@ -121,6 +132,7 @@ export async function apiRequest<T>(
 
   const response = await fetch(`${API_BASE_URL}/${path.replace(/^\/+/, '')}`, {
     ...init,
+    ...(isHomepageHeroRequest ? { cache: 'no-store' as const } : {}),
     headers,
   })
 

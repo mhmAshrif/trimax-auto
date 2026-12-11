@@ -12,6 +12,15 @@ class PublicCategoriesApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The one-time category seed migration runs in every test database.
+        // Clear it so public category queries test only this fixture.
+        Category::query()->delete();
+    }
+
     public function test_categories_endpoint_returns_only_active_categories(): void
     {
         Category::query()->create([
