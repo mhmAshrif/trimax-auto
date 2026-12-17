@@ -53,6 +53,18 @@ class PublicCatalogueApiTest extends TestCase
             ->assertJsonPath('meta.total', 1);
     }
 
+    public function test_api_allows_browser_requests_from_both_public_site_hosts(): void
+    {
+        foreach (['https://trimaxauto.lk', 'https://www.trimaxauto.lk'] as $origin) {
+            $this->get('/api/v1/products', [
+                'Origin' => $origin,
+                'Accept' => 'application/json',
+            ])
+                ->assertOk()
+                ->assertHeader('Access-Control-Allow-Origin', $origin);
+        }
+    }
+
     public function test_products_endpoint_searches_name_and_sku_and_filters_by_brand_and_category(): void
     {
         $brand = Brand::query()->create(['name' => 'Brand A', 'slug' => 'brand-a']);

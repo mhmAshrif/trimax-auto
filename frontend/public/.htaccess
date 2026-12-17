@@ -1,0 +1,6 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTP_HOST} ^www\.trimaxauto\.lk$ [NC]
+    RewriteRule ^ https://trimaxauto.lk%{REQUEST_URI} [R=301,L,NE]
+</IfModule>

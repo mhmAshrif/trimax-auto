@@ -26,6 +26,7 @@ frontend/.env.*
 !frontend/.env.development.example
 backend/.env
 backend/.env.*
+!backend/.env.example
 
 # Laravel generated files
 backend/storage/*.key

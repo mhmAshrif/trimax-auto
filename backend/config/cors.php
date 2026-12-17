@@ -7,7 +7,13 @@ $allowedOrigins = $configuredOrigins
         static fn (string $origin): string => trim($origin),
         explode(',', $configuredOrigins),
     ), static fn (string $origin): bool => $origin !== ''))
-    : ['http://localhost:5173', 'https://trimaxauto.lk'];
+    : ['http://localhost:5173'];
+
+$allowedOrigins = array_values(array_unique([
+    ...$allowedOrigins,
+    'https://trimaxauto.lk',
+    'https://www.trimaxauto.lk',
+]));
 
 return [
     'paths' => ['api/*', 'sanctum/csrf-cookie'],
